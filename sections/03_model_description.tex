@@ -36,16 +36,15 @@ phase therefore has $f_{\mathrm{micro}}=1$ and
 $\epsilon=\phi_{\mathrm{micro}}<1$. Nominal solid is assigned a small non-zero
 porosity as a numerical DBS floor.
 
-The mobile-water fraction $\theta$ is the mobile-water volume per bulk cell
-volume. It governs aqueous storage, diffusion, and PHREEQC solution volume,
-whereas $\epsilon$ governs DBS flow resistance and relates intrinsic velocity
-to Darcy velocity. The saturated calculations reported here set
-$\theta=\epsilon$ in chemically active cells. Cells with
-$\theta\leq\theta_{\mathrm{mask}}$ are excluded from chemistry.
+The saturated calculations use the same porosity field $\epsilon$ for DBS
+flow, aqueous storage, diffusion, and PHREEQC solution volume. Cells with
+$\epsilon\leq\epsilon_{\mathrm{mask}}$ are excluded from chemistry. The
+implementation stores the chemistry porosity in a field named
+\texttt{theta}; the equations use $\epsilon$ throughout.
 
 Reactive surface area is specified independently as the cell-centred bulk-volume
 density $a_{\mathrm{surf}}$ (m$^2$\,m$^{-3}_{\mathrm{bulk}}$). All aqueous
-species, $\theta$, $a_{\mathrm{surf}}$, and adsorbed surface fields are
+species, $\epsilon$, $a_{\mathrm{surf}}$, and adsorbed surface fields are
 cell-centred; transport fluxes are evaluated on cell faces.
 
 \subsection{Reactive Surface Area Field}
@@ -157,7 +156,7 @@ a_{\mathrm{surf}}^{\mathrm{bulk,L}} = \frac{a_{\mathrm{surf}}}{10^{3}},
 For surface master $k$, the site density $N_k$ (mol\,m$^{-2}$) gives a
 surface-master inventory per bulk volume of $N_k a_{\mathrm{surf}}$
 (mol\,m$^{-3}_{\mathrm{bulk}}$). These conversions use the bulk-volume basis
-without division by $\theta$.
+without division by $\epsilon$.
 
 Surface areas estimated from nano-computed tomography
 (nano-CT), micro-computed tomography (micro-CT), focused ion beam scanning
@@ -169,8 +168,8 @@ bulk-volume basis before Eq.~\eqref{eq:asurf_bulk_litre} is applied.
 
 The same fixed porosity field is used for DBS transport and for the PHREEQC
 solution volume. Cells in
-which $\theta$ falls below the chemistry mask threshold
-$\theta_{\mathrm{mask}}$ are treated as chemically inactive and their surface
+which $\epsilon$ falls below the chemistry mask threshold
+$\epsilon_{\mathrm{mask}}$ are treated as chemically inactive and their surface
 terms are suppressed.
 
 \subsection{Conservative Aqueous Transport}
@@ -178,30 +177,32 @@ terms are suppressed.
 For each aqueous species with concentration $C_i$, the conservative DBS
 transport equation is written as
 \begin{equation}
-\frac{\partial (\theta C_i)}{\partial t}
+\frac{\partial (\epsilon C_i)}{\partial t}
 + \nabla \cdot (\bm{u}_D C_i)
-- \nabla \cdot (\theta D_i \nabla C_i) = 0,
+- \nabla \cdot (\epsilon D_i \nabla C_i) = 0,
 \end{equation}
 where $\bm{u}_D$ is the Darcy velocity satisfying
 Eqs.~\eqref{eq:continuity} and~\eqref{eq:brinkman}, and $D_i$ denotes the
 diffusivity used in the transport equation. In fully resolved macro-pore cells
-($\theta \approx 1$), $D_i$ is the free molecular diffusivity. In cells that
-represent microporous material ($0 < \theta < 1$), $D_i$ is interpreted as an
+($\epsilon \approx 1$), $D_i$ is the free molecular diffusivity. In cells that
+represent microporous material ($0 < \epsilon < 1$), $D_i$ is interpreted as an
 effective diffusivity, commonly $D_i = D_i^{\mathrm{mol}}/\tau$, where
 $D_i^{\mathrm{mol}}$ is the molecular diffusivity and $\tau \geq 1$ is the
-tortuosity factor of the micropore network. In either case, the $\theta$ factor
+tortuosity factor of the micropore network. In either case, the $\epsilon$ factor
 multiplying $D_i$ in the diffusion term accounts for the reduced water volume
 available for transport. Reactions enter through the operator-split PHREEQC
 step described below, not as a source term in this equation.
 
-For a vector of aqueous species $\bm{C}$, the same balance is
+The same species balances can be written together by defining
+$\bm{C}=(C_1,\ldots,C_n)^{\mathsf{T}}$ and
+$\bm{D}=\operatorname{diag}(D_1,\ldots,D_n)$. The resulting vector equation
+introduces no additional transport assumption:
 \begin{equation}
-\frac{\partial (\theta \bm{C})}{\partial t}
+\frac{\partial (\epsilon \bm{C})}{\partial t}
 + \nabla \cdot (\bm{u}_D \bm{C})
-- \nabla \cdot (\theta \bm{D} \nabla \bm{C}) = \bm{0},
+- \nabla \cdot (\epsilon \bm{D} \nabla \bm{C}) = \bm{0},
 \end{equation}
-where $\bm{D}$ collects the species diffusivities. This notation is used for
-the split operators below.
+This notation is used for the split operators below.
 
 \subsection{Cell-Based Surface Inventory}
 
@@ -209,7 +210,7 @@ For the cell-based unresolved surface carried by the DBS formulation, the
 conservative local inventory is expressed
 in the current solver field variables as
 \begin{equation}
-M = \theta C + a_{\mathrm{surf}}\Gamma,
+M = \epsilon C + a_{\mathrm{surf}}\Gamma,
 \label{eq:inventory}
 \end{equation}
 where $\Gamma$ is the cell-centred surface-species concentration
@@ -248,12 +249,12 @@ operators within each timestep.
 
 At the algorithmic level, one timestep of size $\Delta t$ is:
 \begin{align}
-\widetilde{\bm{C}}^{\,n+1} &= \mathcal{T}_{\Delta t}(\bm{C}^{n}, \theta, \bm{u}_D, \bm{D}),\\
+\widetilde{\bm{C}}^{\,n+1} &= \mathcal{T}_{\Delta t}(\bm{C}^{n}, \epsilon, \bm{u}_D, \bm{D}),\\
 (\bm{C}^{n+1}, \bm{\Gamma}^{n+1}) &=
-\mathcal{R}_{\Delta t}(\widetilde{\bm{C}}^{\,n+1}, \bm{\Gamma}^{n}, \theta, a_{\mathrm{surf}}),
+\mathcal{R}_{\Delta t}(\widetilde{\bm{C}}^{\,n+1}, \bm{\Gamma}^{n}, \epsilon, a_{\mathrm{surf}}),
 \end{align}
 where $\mathcal{T}_{\Delta t}$ is the conservative finite-volume transport
-operator (advancing $\theta\bm{C}$ in DBS form) and $\mathcal{R}_{\Delta t}$
+operator (advancing $\epsilon\bm{C}$ in DBS form) and $\mathcal{R}_{\Delta t}$
 is the local PHREEQC equilibrium operator that updates both aqueous and
 surface states simultaneously within each cell.
 
@@ -274,19 +275,19 @@ Substituting into the inventory Eq.~\eqref{eq:inventory} and taking the
 time derivative yields the retarded 1D transport equation
 \begin{equation}
 \left(
-\theta + a_{\mathrm{surf}}K_s
+\epsilon + a_{\mathrm{surf}}K_s
 \right)\frac{\partial C}{\partial t}
 + \frac{\partial (u_D C)}{\partial x} = 0.
 \end{equation}
 The corresponding retardation factor is
 \begin{equation}
-R = 1 + \frac{a_{\mathrm{surf}}\,K_s}{\theta}.
+R = 1 + \frac{a_{\mathrm{surf}}\,K_s}{\epsilon}.
 \label{eq:retardation}
 \end{equation}
-Both $a_{\mathrm{surf}}$ and $\theta$ can vary spatially, so
+Both $a_{\mathrm{surf}}$ and $\epsilon$ can vary spatially, so
 Eq.~\eqref{eq:retardation} also gives the local retardation at any point in
 a heterogeneous domain. The classical semi-infinite advection--diffusion
 solution follows \citet{ogata1961solution}. For comparison with the finite 1D
 calculation, the reference problem is instead evaluated on $[0,L]$ with the
 same fixed-concentration inlet and zero-gradient outlet as the numerical case,
-using the effective velocity $u_D/(\theta R)$ and diffusivity $D/R$.
+using the effective velocity $u_D/(\epsilon R)$ and diffusivity $D/R$.

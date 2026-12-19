@@ -57,22 +57,18 @@ chemistry: aqueous speciation, surface complexation, equilibrium and kinetic
 reactions, and operator-split coupling to transport simulators
 \citep{parkhurst2013phreeqc, parkhurst2015phreeqcrm,charlton2011modules}.
 Existing PHREEQC-coupled workflows serve structured-grid continuum models and
-operator-split multi-component solvers well \citep{jyoti2021validation}. The
-open question is how to embed that engine in a transport formulation consistent
-with unresolved image-based geometry. The closest existing approach is
-\texttt{porousMedia4Foam} \citep{soulaine2021porousmedia4foam,
-pavuluri2022reactive}, which couples a micro-continuum OpenFOAM solver to
-PHREEQC at pore, hybrid, and Darcy scales, but which applies chemistry through
-kinetic or equilibrium flux conditions at the diffuse fluid-solid interface. It
-therefore inherits the limitation of the fully resolved methods, in that the
-reactive surface must overlap the resolved computational boundary, and it draws
-no explicit distinction between the numerical DBS porosity used to regularize
-transport and the physical mobile-water fraction that governs chemistry.
-Earlier PHREEQC-coupled cases within GeoChemFoam itself
-\citep{maes2022heat,maes2022vos} share this restriction: they support reactive
-transport and surface complexation where the reactive surface coincides with an
-explicit mesh boundary, which remains valid but does not cover the case in
-which the dominant reactive area lies inside the coarse cell.
+operator-split multi-component solvers well \citep{jyoti2021validation}. A closely related framework,
+\texttt{porousMedia4Foam}, couples micro-continuum transport to PHREEQC at
+pore, hybrid, and Darcy scales \citep{soulaine2021porousmedia4foam,
+pavuluri2022reactive}. Its continuum descriptions include prescribed
+unresolved reactive surface area, whereas its pore-scale Volume-of-Solid
+formulation estimates interface area from the gradient of the mineral volume
+fraction and a localisation function. The accuracy of the latter construction
+depends on the localisation treatment, as demonstrated by the improved
+Volume-of-Solid formulations \citep{maes2022vos}. The present work addresses
+the conservative transfer between aqueous and adsorbed inventories when
+resolved interface area and prescribed internal area enter a single cell-based
+surface-complexation model.
 
 In this work we develop a DBS-compatible reactive transport formulation in
 which the reactive surface is a property of the cell rather than of the mesh
@@ -80,14 +76,10 @@ boundary. Aqueous transport is written for the physical mobile-water fraction;
 unresolved reactive surface area is prescribed as a cell field and carried as a
 cell-centred adsorbed inventory; local PHREEQC chemistry transfers mass
 conservatively between the aqueous and adsorbed states; and no heuristic
-redistribution of source terms is used. Two consequences follow. The numerical
-DBS porosity and physical mobile-water fraction have distinct roles: the former
-sets flow resistance \citep{soulaine2016micro}, whereas the latter sets aqueous
-storage and chemical solution volume. The saturated calculations reported here
-use the same numerical field for both quantities. The surface inventory is
-defined separately at cell centres and driven by an unresolved internal
-surface-area density, rather than reconstructed on mesh
-faces. Together these choices let the method act on microporous matrix regions
+redistribution of source terms is used. In the saturated calculations reported
+here, one fixed porosity field governs DBS flow, aqueous storage, transport,
+and chemical solution volume. Reactive area is specified independently of
+that porosity, and the adsorbed inventory is defined at cell centres. Together these choices let the method act on microporous matrix regions
 instead of only on explicitly resolved boundaries between pore and grain. The
 governing equations are posed on general finite-volume meshes; the image-based
 cases used here are the motivating application.

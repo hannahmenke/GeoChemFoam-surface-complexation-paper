@@ -3,31 +3,24 @@
 \subsection{Formulation Choices and Conservative Structure}
 
 The central modelling choice in this work is to use one fixed porosity field,
-$\theta$, in the finite-volume transport equation and in the PHREEQC cell
+$\epsilon$, in the finite-volume transport equation and in the PHREEQC cell
 volumes alike, which keeps aqueous accumulation, transport, and equilibrium
 chemistry on the same volumetric basis. The reactive surface is prescribed
 independently through the explicit cell field $a_{\mathrm{surf}}$, so the
 chemical storage volume and the amount of reactive surface remain separately
 defined material properties.
 
-This approach extends earlier micro-continuum reactive transport formulations
-to the case where the reactive surface area is an unresolved cell property
-rather than an explicitly meshed boundary. In existing pore-scale DBS solvers,
-including \nolinkurl{porousMedia4Foam} and earlier GeoChemFoam solvers,
-reactive uptake is typically imposed as a flux condition on the diffuse
-fluid-solid interface. This requires the reactive surface to coincide with the resolved image voxel
-boundary, which is a good approximation when the dominant reactive area lies at
-the contact between macropore and grain. In multi-scale carbonate images the
-microporous phase holds a large internal reactive area that lies inside the
-coarse cell rather than on its boundary. The cell-based formulation carries
-that area as an intrinsic volumetric density
-$a_{\mathrm{surf}}^{\mathrm{intrinsic}}$, scaled by the local phase fraction
-and passed to PHREEQC as a cell-level property.
+Prescribed unresolved reactive area is already used in continuum and hybrid
+reactive transport models. Here, the contribution is the explicit cell-centred
+adsorbed inventory and its conservative coupling to aqueous transport through
+PhreeqcRM. Reconstructed interface area and prescribed internal area contribute
+to the same local capacity, allowing the combined formulation to be checked
+against analytical balances and resolved transport calculations.
 
 The closed-batch balance isolates the round-trip transfer of aqueous and
 adsorbed Ca between the finite-volume fields and PhreeqcRM: with transport and
 boundary fluxes disabled, the combined inventory
-$M=\theta C+a_{\mathrm{surf}}\Gamma$ should remain unchanged during local
+$M=\epsilon C+a_{\mathrm{surf}}\Gamma$ should remain unchanged during local
 equilibration. The transient 1D benchmark then tests the coupled transport
 response, while its mesh- and timestep-refinement study quantifies the combined
 spatial, temporal, and sequential-coupling errors.
@@ -72,7 +65,7 @@ agreement. A controlled performance comparison across resolutions is outside
 the scope of this study. For larger grids or more complex geochemical systems,
 masking near-solid cells
 out of the PhreeqcRM mapping (here at
-$\theta \le \theta_{\mathrm{mask}} = 10^{-3}$) is the main lever on that cost.
+$\epsilon \le \epsilon_{\mathrm{mask}} = 10^{-3}$) is the main lever on that cost.
 The threshold is held fixed across all examples here.
 
 \subsection{Limitations and Future Work}

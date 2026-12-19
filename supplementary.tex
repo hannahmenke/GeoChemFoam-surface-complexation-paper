@@ -27,7 +27,7 @@ Transport with Cell-Based Surface Complexation''}
 
 \maketitle
 
-+\section{One-Dimensional Numerical Convergence}
+\section{One-Dimensional Numerical Convergence}
 
 The spatial and temporal sensitivity of the 1D retardation
 benchmark was evaluated at $t=10$~s for both the surface-enabled and matched
@@ -120,7 +120,7 @@ litre, obtained by dividing $a_{\mathrm{surf}}$ in
 m$^2$\,m$^{-3}_{\mathrm{bulk}}$ by $10^3$. For surface master $k$, the site
 density $N_k$ (mol\,m$^{-2}$) gives the surface-master inventory per bulk
 volume as $N_k a_{\mathrm{surf}}$. These bulk-volume conversions apply
-without division by $\theta$. The inventory units are
+without division by $\epsilon$. The inventory units are
 \[
 \left[\frac{\mathrm{m}^2}{\mathrm{m}^3_{\mathrm{bulk}}}\right]
 \left[\frac{\mathrm{mol}}{\mathrm{m}^2}\right]
@@ -129,7 +129,7 @@ without division by $\theta$. The inventory units are
 
 The chemistry mask threshold is set by \texttt{epsChemistryMin} in
 \texttt{constant/thermoPhysicalProperties}, and every calculation reported here
-uses $\theta_{\mathrm{mask}}=10^{-3}$.
+uses $\epsilon_{\mathrm{mask}}=10^{-3}$.
 
 \section{Discrete PhreeqcRM Coupling}
 

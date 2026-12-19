@@ -20,7 +20,7 @@ in each the intrinsic micropore term in $a_{\mathrm{surf}}$
 Table~\ref{tab:simParams} lists the simulation parameters for the three
 application cases together with the 1D retardation benchmark, and
 Table~\ref{tab:chemParams} lists their geochemical parameters.
-In all cases cells with $\theta \le \theta_{\mathrm{mask}} = 10^{-3}$ are
+In all cases cells with $\epsilon \le \epsilon_{\mathrm{mask}} = 10^{-3}$ are
 treated as chemically inactive, and PHREEQC thermodynamic data are drawn from
 the \texttt{GeoChem.dat} database distributed with GeoChemFoam.
 The 1D benchmark is presented in Section~\ref{sec:1D} and uses a prescribed
@@ -47,54 +47,19 @@ $\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
     \label{tab:simParams}
     \scriptsize
     \setlength{\tabcolsep}{2pt}
-    \begin{tabular}{@{}p{0.13\linewidth}p{0.09\linewidth}p{0.06\linewidth}p{0.09\linewidth}p{0.16\linewidth}p{0.08\linewidth}p{0.10\linewidth}p{0.07\linewidth}p{0.07\linewidth}@{}}
+    \begin{tabular}{@{}p{0.25\linewidth}*{4}{p{0.17\linewidth}}@{}}
         \toprule
-        Case
-            & Image [vox]
-            & $\delta x$ ($\mu$m)
-            & Comp.\ grid
-            & Phase labels
-            & $D$ (m$^{2}$\,s$^{-1}$)
-            & Reactive-area input (m$^{-1}$)
-            & $\Delta t$ (s)
-            & $t_{\mathrm{end}}$ (s) \\
+        Parameter & 1D retardation & 2D fractures & 3D Kelvin & 3D Estaillades \\
         \midrule
-        1D retardation
-            & n/a
-            & n/a
-            & $80\times1\times1$
-            & \mbox{bulk ($\theta=0.5$)}
-            & $10^{-11}$
-            & $10^{5}$
-            & $0.25$
-            & $80$ \\
-        2D fractures (Pb$^{2+}$/HFO)
-            & $500\times500\times1$
-            & $100$
-            & $250\times250\times1$
-            & 1=\mbox{micropore (r)}, 2=pore
-            & $10^{-9}$
-            & $10^{5}$
-            & $0.25$
-            & $20000$ \\
-        3D Kelvin (Mn$^{2+}$/Mg$^{2+}$)
-            & $200^{3}$
-            & $10$
-            & $200^{3}$
-            & 1=pore, 2=\mbox{micropore (r)}
-            & $10^{-9}$
-            & $10^{5}$
-            & $4$
-            & $120$ \\
-        3D Estaillades (Sr$^{2+}$/Ca$^{2+}$)
-            & $500^{3}$
-            & $4$
-            & $500^{3}$
-            & 1=pore, 2=\mbox{micropore (r)}, 3=solid
-            & $10^{-9}$
-            & $10^{5}$
-            & $2$
-            & $120$ \\
+        Sorption system & Ca$^{2+}$ & Pb$^{2+}$/HFO & Mn$^{2+}$/Mg$^{2+}$ & Sr$^{2+}$/Ca$^{2+}$ \\
+        Image [vox] & n/a & $500\times500\times1$ & $200^{3}$ & $500^{3}$ \\
+        $\delta x$ ($\mu$m) & n/a & $100$ & $10$ & $4$ \\
+        Computational grid & $80\times1\times1$ & $250\times250\times1$ & $200^{3}$ & $500^{3}$ \\
+        Phase labels & bulk ($\epsilon=0.5$) & 1=micropore (r), 2=pore & 1=pore, 2=micropore (r) & 1=pore, 2=micropore (r), 3=solid \\
+        $D$ (m$^{2}$\,s$^{-1}$) & $10^{-11}$ & $10^{-9}$ & $10^{-9}$ & $10^{-9}$ \\
+        Reactive-area input (m$^{-1}$) & $10^{5}$ & $10^{5}$ & $10^{5}$ & $10^{5}$ \\
+        $\Delta t$ (s) & $0.25$ & $0.25$ & $4$ & $2$ \\
+        $t_{\mathrm{end}}$ (s) & $80$ & $20000$ & $120$ & $120$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -153,14 +118,14 @@ $\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
         Surface $\log K$
             & Ca: $-5.85$
             & Pb/Hfo$_s$: $+4.65$;\enspace Pb/Hfo$_w$: $+0.30$
-            & Mn/Hfo$_s$: $-0.40$;\enspace Mn/Hfo$_w$: $-3.50$;\enspace Mg/Hfo$_w$: $-4.60$
+            & Mn/Hfo$_s$:\newline $-0.40$;\newline Mn/Hfo$_w$:\newline $-3.50$;\newline Mg/Hfo$_w$:\newline $-4.60$
             & Ca: $-5.85$;\enspace Sr: $-5.5$ \\
         Diffusivity $D$ (m$^2$\,s$^{-1}$)
             & $10^{-11}$
             & $10^{-9}$
             & $10^{-9}$
             & $10^{-9}$ \\
-        Uniform cell water fraction $\theta$
+        Uniform cell water fraction $\epsilon$
             & $0.5$
             & n/a
             & n/a
@@ -175,7 +140,7 @@ $\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
             & $s_{\mathrm{micro}}=10^{5}$
             & $s_{\mathrm{micro}}=10^{5}$
             & $s_{\mathrm{micro}}=10^{5}$ \\
-        $\theta_{\mathrm{mask}}$
+        $\epsilon_{\mathrm{mask}}$
             & $10^{-3}$
             & $10^{-3}$
             & $10^{-3}$
@@ -263,7 +228,7 @@ This case uses a Kelvin-cell image dataset with dimensions
 $200 \times 200 \times 200$ and voxel size $10~\mu\mathrm{m}$, where
 label $1$ denotes pore and label $2$ denotes a connected microporous lattice.
 Transport is solved in DBS form through both labels; the micropore cells carry
-$\theta = 0.4$ and the intrinsic reactive surface area.
+$\epsilon = 0.4$ and the intrinsic reactive surface area.
 Trace Mn$^{2+}$ is carried through a Mg$^{2+}$-rich background brine and the
 two cations compete for the same HFO sites, as they do when Mn$^{2+}$ is
 recovered from a high-hardness process or mine-water stream in an open-cell

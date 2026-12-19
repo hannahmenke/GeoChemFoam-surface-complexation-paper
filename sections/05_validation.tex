@@ -60,11 +60,11 @@ inventory; the signed inventory differences are reported separately.
 
 The 1D linear-retardation benchmark tests the surface-chemistry coupling on a
 uniform domain where the retardation factor has an exact analytical form.
-With uniform mobile-water fraction $\theta$ and surface-area density
+With uniform mobile-water fraction $\epsilon$ and surface-area density
 $a_{\mathrm{surf}}$, the retardation coefficient is
-$R = 1 + a_{\mathrm{surf}} K_s / \theta$, and the retarded concentration front
+$R = 1 + a_{\mathrm{surf}} K_s / \epsilon$, and the retarded concentration front
 satisfies the advection--diffusion equation with effective velocity
-$U_D/(\theta R)$ and effective diffusivity $D/R$. This configuration isolates
+$U_D/(\epsilon R)$ and effective diffusivity $D/R$. This configuration isolates
 the batch calibration of $K_s$, the cell-based surface-capacity term, and the
 advective--diffusive transport step. It compares a surface-enabled transport
 case, a matched aqueous-only case ($a_{\mathrm{surf}}=0$), and the dilute batch
@@ -119,8 +119,8 @@ reference isolates the effect of the outlet boundary condition.
     semi-infinite Ogata--Banks solutions; their difference from the dashed
     curves illustrates the effect of the finite-domain outlet condition.
     Vertical dotted lines mark the
-    advective breakthrough times $t_{\mathrm{BT}}=L\theta/U_D$ (aqueous-only)
-    and $t_{\mathrm{BT}}=L\theta R/U_D$ (surface-enabled).}
+    advective breakthrough times $t_{\mathrm{BT}}=L\epsilon/U_D$ (aqueous-only)
+    and $t_{\mathrm{BT}}=L\epsilon R/U_D$ (surface-enabled).}
     \label{fig:1DBreakthrough}
 \end{figure}
 
@@ -134,7 +134,7 @@ benchmark, and each state tests whether one OpenFOAM--PhreeqcRM chemistry update
 preserves Ca while repartitioning it between the aqueous and cell-based surface
 stores. With no flow, diffusion, or boundary flux, conservation requires
 \begin{equation}
-    \mathcal{M} = \theta C + a_{\mathrm{surf}}\Gamma = \mathrm{const},
+    \mathcal{M} = \epsilon C + a_{\mathrm{surf}}\Gamma = \mathrm{const},
     \label{eq:closedBalance}
 \end{equation}
 where $C$ is the aqueous concentration and $\Gamma$ is the adsorbed amount per
@@ -149,12 +149,12 @@ is identical to mol\,L$^{-1}$. In the dilute linear limit,
 Eq.~\eqref{eq:closedBalance} gives
 \begin{equation}
     C_{\mathrm{eq}} =
-    \frac{\theta C_0+a_{\mathrm{surf}}\Gamma_0}
-         {\theta+a_{\mathrm{surf}}K_s}.
+    \frac{\epsilon C_0+a_{\mathrm{surf}}\Gamma_0}
+         {\epsilon+a_{\mathrm{surf}}K_s}.
     \label{eq:batchEquil}
 \end{equation}
 
-The two calculations use an $80\times1\times1$ mesh, $\theta=0.5$,
+The two calculations use an $80\times1\times1$ mesh, $\epsilon=0.5$,
 $a_{\mathrm{surf}}=10^5\ \mathrm{m^{-1}}$, and the same Ca$^{2+}$ chemistry on
 \texttt{Surf\_a} as the transport benchmark. The scripted initial aqueous
 values are $10^{-9}$ and $2\times10^{-9}$~kmol\,m$^{-3}$, numerically equal to
@@ -163,7 +163,7 @@ on the SI basis of Eq.~\eqref{eq:closedBalance}. Before the chemistry update,
 the surface is initialised from the dilute \texttt{SOLUTION 1} state, giving
 $\Gamma_0=1.132\times10^{-19}$~mol\,m$^{-2}$. The retained equilibrium pair
 gives $K_s=4.253\times10^{-6}$~m.
-Using $\mathcal{M}_0=\theta C_0+a_{\mathrm{surf}}\Gamma_0$, the signed relative
+Using $\mathcal{M}_0=\epsilon C_0+a_{\mathrm{surf}}\Gamma_0$, the signed relative
 inventory changes are $+8.9\times10^{-10}$ and $-1.1\times10^{-10}$; the maximum
 magnitude is below $10^{-9}$. These conservation residuals are calculated from
 fields written to 16-digit precision. The test detects errors in the
@@ -419,17 +419,17 @@ specific commercial direct-lithium-extraction material.
 
 The resolved and DBS cases are simulated at matched pore-scale P\'{e}clet number,
 \[
-    Pe = \frac{U_D L_{\mathrm{pore}}}{D\theta},
+    Pe = \frac{U_D L_{\mathrm{pore}}}{D\epsilon},
 \]
 where $U_D$ is the Darcy velocity, $L_{\mathrm{pore}}$ is the pore length scale
 reported by the flow post-processing, $D$ is the aqueous diffusion coefficient,
-and $\theta$ is the porosity. Evaluating $Pe$ using the corresponding
-$U_D$, $L_{\mathrm{pore}}$, $D$, and $\theta$ for each case places the
+and $\epsilon$ is the porosity. Evaluating $Pe$ using the corresponding
+$U_D$, $L_{\mathrm{pore}}$, $D$, and $\epsilon$ for each case places the
 comparison at the same relative strength of advection and molecular diffusion
 on the pore length scale. The field comparison shown below evaluates the
 spatial Li$^{+}$ aqueous concentration and sorbed $\mathrm{Sor\_aLi}$ amounts
 against the fully resolved reference at the same $Pe$ and matched advective
-distance $x/L=U_Dt/(\theta L)=0.625$, where $t$ is the elapsed transport time
+distance $x/L=U_Dt/(\epsilon L)=0.625$, where $t$ is the elapsed transport time
 and $L$ is the common domain length. The quantitative $Pe$ sweep is evaluated
 after 1.25 advective transits.
 

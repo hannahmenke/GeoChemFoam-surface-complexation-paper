@@ -6,7 +6,7 @@ single operator-split formulation.
 
 \subsection{Field Locations and Discretisation}
 
-All chemistry-bearing state is cell-centred. The solution species, $\theta$,
+All chemistry-bearing state is cell-centred. The solution species, $\epsilon$,
 $a_{\mathrm{surf}}$, and the adsorbed surface-species fields are stored at cell
 centres, as is the Darcy velocity $\bm{u}_D$. Transport uses face interpolation
 to assemble conservative fluxes on cell faces, while surface chemistry is
@@ -19,7 +19,7 @@ Time integration uses the first-order implicit Euler scheme, matching the
 first-order Lie splitting of the transport and chemistry operators. The
 convective term $\nabla\cdot(\bm{u}_D C_i)$ is discretised with the standard
 first-order upwind scheme, which is bounded and monotone on the unstructured
-image-based meshes. The diffusive term $\nabla\cdot(\theta D_i \nabla C_i)$
+image-based meshes. The diffusive term $\nabla\cdot(\epsilon D_i \nabla C_i)$
 uses a second-order Gauss linear scheme. The Cartesian image cases run without
 non-orthogonality correction, which their orthogonal grids do not require. The
 combination is first-order accurate in both time and space for
@@ -64,7 +64,7 @@ $a_{\mathrm{surf}}$ in m$^2$\,m$^{-3}_{\mathrm{bulk}}$ for the same
 cell-local PHREEQC mapping.
 
 Cells with negligible mobile-water fraction
-($\theta < \texttt{epsChemistryMin}$) are excluded from the fixed
+($\epsilon < \texttt{epsChemistryMin}$) are excluded from the fixed
 finite-volume-to-PhreeqcRM mapping and do not contribute to chemistry.
 
 The chemistry update is local to each mapped cell. Each solver process
@@ -96,7 +96,7 @@ corresponding rank-local PhreeqcRM checkpoint and publish its completion marker
 only after the field write succeeds. Conservation is assessed from the written
 fields using the domain-integrated bulk inventory
 $M_{\mathrm{total}} = \sum_{\mathrm{cells}} V_{\mathrm{cell}}
-\left( \theta C + a_{\mathrm{surf}}\Gamma \right)$,
+\left( \epsilon C + a_{\mathrm{surf}}\Gamma \right)$,
 where $V_{\mathrm{cell}}$ is the cell volume. In
 a closed domain this quantity should remain constant to within discretisation
 error; in a flow-through domain it should balance the net flux through the

@@ -72,6 +72,25 @@ cd /path/to/GeoChemFoam-surface-complexation-paper
 ./build.sh
 ```
 
+The build uses `pdflatex` and `bibtex` when both are available, otherwise
+Tectonic. It writes `main.pdf` and `supplementary.pdf` in the repository root.
+The pre-build figure checks require NumPy, Matplotlib, and scikit-image.
+For an isolated local environment:
+
+```bash
+uv venv .venv
+uv pip install --python .venv/bin/python numpy matplotlib scikit-image
+PATH="$PWD/.venv/bin:$PATH" ./build.sh
+```
+
+The submission export scripts require GNU Bash and GNU command-line utilities.
+On Apple Silicon macOS with Homebrew:
+
+```bash
+brew install tectonic bash coreutils findutils gnu-sed
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:/opt/homebrew/opt/findutils/libexec/gnubin:/opt/homebrew/opt/gnu-sed/libexec/gnubin:/opt/homebrew/bin:$PATH"
+```
+
 Before release, audit the complete case/figure map:
 
 ```bash

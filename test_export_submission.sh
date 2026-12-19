@@ -4,6 +4,27 @@ set -euo pipefail
 
 script_path="$(realpath -e -- "${BASH_SOURCE[0]}")"
 script_dir="$(cd -P -- "$(dirname -- "$script_path")" && pwd -P)"
+
+# Check the real paper as well as the synthetic exporter fixtures below.
+python3 - "$script_dir" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+sources = {
+    line.split('\t')[0]
+    for line in (root / 'submission_files.tsv').read_text().splitlines()
+    if line and not line.startswith('#')
+}
+required = set()
+for source in [root / 'main.tex', root / 'supplementary.tex', *sorted((root / 'sections').glob('*.tex'))]:
+    required.update(re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}', source.read_text()))
+missing = sorted(required - sources)
+if missing:
+    raise SystemExit('Figures missing from submission manifest: ' + ', '.join(missing))
+PY
+
 test_root="$(mktemp -d /tmp/gcf-export-tests.XXXXXX)"
 
 cleanup() {
