@@ -21,9 +21,37 @@
 
 ## Figure 10
 
+- target file: `pb_fractures_400s.png`
+- section: Test Cases / 2D Fracture Network
+- content: geometry, free Pb²⁺ / C_in, and strong-site Pb occupancy at 400 s
+- chemistry: standard HFO site densities; inlet Pb `10^-3 mol L^-1`
+- flow: kinematic pressure drop `2.5e-4 m²/s²`
+- source case: `cases/2d_4StraightFractures`
+- reproducible entry point: `cases/2d_4StraightFractures/runAll.sh`
+- renderer: `figures/pb/render.py`
+- repeatable command from the paper root: `python figures/pb/render.py /tmp/pb-plots`
+- evidence: `figures/pb/README.md`, `run.json`, `fields.npz`, `temporal.csv`,
+  `diagnostics.json`, `validator.json`, `precision_comparison.json`, and
+  `balance_per_step.csv`, all under `figures/pb/`
+- checksums: `figures/pb/SHA256SUMS`
+
+## Supplementary Figure 1
+
+- target file: `pb_breakthrough.png`
+- section: Pb breakthrough and uptake in the fracture network
+- content: flow-weighted free-Pb outlet breakthrough and net strong- and weak-site
+  Pb uptake from 0 to 1000 s
+- case, renderer, evidence, and checksum record: as for current Figure 10 above
+- repeatable command from the paper root: `python figures/pb/render.py /tmp/pb-plots`
+
+## Archived high-density Pb figure
+
 - target file:
   - `fig02_2d_fractures.png`
-- section:
+- status:
+  - superseded by `pb_fractures_400s.png`; not used by the current manuscript
+  - historical paper inputs are at commit `1b09d1c`
+- original section:
   - Test Cases / Simple 2D
 - content:
   - geometry panel
@@ -39,7 +67,7 @@
     `external_assets.json`; run `prepare_external_assets.sh` before regeneration
 - source case:
   - `cases/2d_4StraightFractures`
-- reproducible entry point:
+- historical entry point at commit `1b09d1c`:
   - `cases/2d_4StraightFractures/runAll.sh`
 - accepted artifact:
   - `1860 x 675` pixels

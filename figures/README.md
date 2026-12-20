@@ -1,6 +1,7 @@
 # Figure reproduction map
 
-The manuscript uses 14 numbered figure environments. Historical file prefixes
+The manuscript uses 14 numbered figure environments and the supporting
+information contains one figure. Historical file prefixes
 do not always match the final manuscript number; use this table or
 `../reproducibility_manifest.json` rather than inferring numbers from filenames.
 
@@ -15,11 +16,21 @@ do not always match the final manuscript number; use this table or
 | 7 | `png/fig12_two_scale_lithium_nested_geometries.png` | two-scale micromodel case | `scripts/render_two_scale_lithium_sorption_validation.sh` |
 | 8 | `png/fig10_two_scale_pe1_fields.png` | checksum-bound Pe=1 outputs | `cases/two_scale.../scripts/reproduce_paper_validation.py` |
 | 9 | `png/fig09_two_scale_error_vs_peclet.png` | verified ARCHER2 Pe sweep | `cases/two_scale.../scripts/reproduce_paper_validation.py` |
-| 10 | `png/fig02_2d_fractures.png` | `cases/2d_4StraightFractures` | `scripts/render_2d_fractures_figure.sh` |
+| 10 | `png/pb_fractures_400s.png` | standard-density Pb fracture run; retained data in `pb/` | `pb/render.py` |
 | 11 | `png/fig03_3d_kelvin.png` | `tutorials/.../3DKelvinSurfaceComplexation` | `scripts/render_kelvin_mnmg_figures.sh` |
 | 12 | `png/fig07_kelvin_temporal.png` | `tutorials/.../3DKelvinSurfaceComplexation` | `scripts/render_kelvin_mnmg_figures.sh` |
 | 13 | `png/fig04_3d_estaillades.png` | `cases/3d_estaillades` | `scripts/render_estaillades_figures.sh` |
 | 14 | `png/fig08_estaillades_temporal.png` | `cases/3d_estaillades` | `scripts/render_estaillades_figures.sh` |
+| SI 1 | `png/pb_breakthrough.png` | standard-density Pb fracture run; retained data in `pb/` | `pb/render.py` |
+
+From the repository root, `python figures/pb/render.py /tmp/pb-plots`
+regenerates both current Pb figures from the checksum-bound retained data.
+The run identity, precision correction, and live-case extraction command are
+documented in `pb/README.md`.
+
+The superseded high-density image `png/fig02_2d_fractures.png` is retained as
+an archived asset. Its original renderer and evidence remain recorded in
+`../reproducibility_manifest.json`; it is not a current manuscript figure.
 
 Paths containing `tutorials/...` are abbreviated only in this table. The exact
 paths, run commands, prerequisites, and evidence files are in

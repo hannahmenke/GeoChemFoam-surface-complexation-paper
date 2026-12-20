@@ -151,7 +151,7 @@
     },
     {
       "number": 10,
-      "output": "figures/png/fig02_2d_fractures.png",
+      "output": "figures/png/pb_fractures_400s.png",
       "case_ids": [
         "paper-2d-fractures"
       ],
@@ -159,12 +159,21 @@
         "4straight-fractures"
       ],
       "run": "cases/2d_4StraightFractures/runAll.sh",
-      "render": "figures/scripts/render_2d_fractures_figure.sh",
+      "render": "figures/pb/render.py",
       "evidence": [
-        "cases/2d_4StraightFractures/run_provenance.json",
-        "figures/png/fig02_item2_validation_metrics.json"
+        "figures/pb/README.md",
+        "figures/pb/SHA256SUMS",
+        "figures/pb/run.json",
+        "figures/pb/fields.npz",
+        "figures/pb/temporal.csv",
+        "figures/pb/balance_per_step.csv",
+        "figures/pb/diagnostics.json",
+        "figures/pb/precision_comparison.json",
+        "figures/pb/validator.json",
+        "figures/pb/extract.py"
       ],
-      "status": "case_and_renderer_tracked; solver_outputs_must_be_generated"
+      "status": "reproducible_from_tracked_checksum_bound_data",
+      "render_command": "python figures/pb/render.py /tmp/pb-plots"
     },
     {
       "number": 11,
@@ -248,6 +257,9 @@
       "classification": "paper_figure_case",
       "figures": [
         10
+      ],
+      "supplementary_figures": [
+        1
       ]
     },
     {
@@ -331,6 +343,49 @@
       "figures": [
         5
       ]
+    }
+  ],
+  "supplementary_figures": [
+    {
+      "number": 1,
+      "output": "figures/png/pb_breakthrough.png",
+      "case_ids": [
+        "paper-2d-fractures"
+      ],
+      "external_asset_ids": [
+        "4straight-fractures"
+      ],
+      "run": "cases/2d_4StraightFractures/runAll.sh",
+      "render": "figures/pb/render.py",
+      "evidence": [
+        "figures/pb/README.md",
+        "figures/pb/SHA256SUMS",
+        "figures/pb/run.json",
+        "figures/pb/fields.npz",
+        "figures/pb/temporal.csv",
+        "figures/pb/balance_per_step.csv",
+        "figures/pb/diagnostics.json",
+        "figures/pb/precision_comparison.json",
+        "figures/pb/validator.json",
+        "figures/pb/extract.py"
+      ],
+      "status": "reproducible_from_tracked_checksum_bound_data",
+      "render_command": "python figures/pb/render.py /tmp/pb-plots"
+    }
+  ],
+  "retained_figure_assets": [
+    {
+      "output": "figures/png/fig02_2d_fractures.png",
+      "render": "figures/scripts/render_2d_fractures_figure.sh",
+      "evidence": [
+        "cases/2d_4StraightFractures/run_provenance.json",
+        "figures/png/fig02_item2_validation_metrics.json",
+        "figures/accepted_nonkelvin_provenance.json",
+        "figures/figure_provenance.json"
+      ],
+      "status": "archived_superseded_high_density_pb_run",
+      "source_paper_commit": "1b09d1c142ff84ba3c822a689cf9a43f2eb07996",
+      "superseded_by": "figures/png/pb_fractures_400s.png"
     }
   ]
 }

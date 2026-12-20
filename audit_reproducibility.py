@@ -134,9 +134,9 @@ def check_no_tracked_case_results(tracked: set[str], failures: list[str]) -> Non
         fail(f"tracked case results are forbidden: {sorted(forbidden)}", failures)
 
 
-def manuscript_figure_sequence(failures: list[str]) -> list[str | None]:
+def document_figure_sequence(document: str, failures: list[str]) -> list[str | None]:
     """Return graphics in LaTeX figure order; ``None`` denotes a placeholder."""
-    main_text = (PAPER_ROOT / "main.tex").read_text()
+    main_text = local_path(document).read_text()
     expanded: list[str] = []
     position = 0
     for match in INPUT.finditer(main_text):
@@ -145,7 +145,7 @@ def manuscript_figure_sequence(failures: list[str]) -> list[str | None]:
         if source.suffix == "":
             source = source.with_suffix(".tex")
         if not source.is_file():
-            fail(f"missing manuscript input: {match.group(1)}", failures)
+            fail(f"missing {document} input: {match.group(1)}", failures)
             expanded.append(match.group(0))
         else:
             expanded.append(source.read_text())
@@ -156,9 +156,78 @@ def manuscript_figure_sequence(failures: list[str]) -> list[str | None]:
     for index, environment in enumerate(FIGURE_ENV.findall("".join(expanded)), 1):
         graphics = GRAPHICS.findall(environment)
         if len(graphics) > 1:
-            fail(f"manuscript Figure {index} contains multiple graphics", failures)
+            fail(f"{document} Figure {index} contains multiple graphics", failures)
         sequence.append(graphics[0] if graphics else None)
     return sequence
+
+
+def check_figure_map(
+    figures: list[dict], document: str, label: str, case_ids: set[str],
+    asset_ids: set[str], tracked: set[str], failures: list[str],
+) -> tuple[set[str], list[str | None], dict[str, set[int]]]:
+    """Check each document independently against its declared figures."""
+    path = require_local(document, f"{label} document", tracked, failures)
+    sequence = document_figure_sequence(document, failures) if path.is_file() else []
+    numbers: set[int] = set()
+    outputs: set[str] = set()
+    figures_by_case = {case_id: set() for case_id in case_ids}
+    for figure in figures:
+        number = figure.get("number")
+        valid_number = type(number) is int and number > 0
+        if not valid_number or number in numbers:
+            fail(f"invalid or duplicate {label} figure number: {number!r}", failures)
+        else:
+            numbers.add(number)
+        name = f"{label} Figure {number}"
+        placeholder = figure.get("placeholder", False)
+        if not isinstance(placeholder, bool):
+            fail(f"{name} placeholder flag is not boolean", failures)
+        output = figure.get("output")
+        if placeholder:
+            if output is not None:
+                fail(f"placeholder {name} must not declare an output", failures)
+        elif not isinstance(output, str) or not output:
+            fail(f"{name} has no output", failures)
+        else:
+            if output in outputs:
+                fail(f"duplicate {label} figure output: {output}", failures)
+            outputs.add(output)
+            require_local(output, f"{name} output", tracked, failures)
+        for key in ("run", "render"):
+            if key in figure:
+                entrypoint = require_local(str(figure[key]), f"{name} {key}", tracked, failures)
+                check_entrypoint(entrypoint, f"{name} {key}", failures)
+        for run_path in figure.get("runs", []):
+            entrypoint = require_local(str(run_path), f"{name} run", tracked, failures)
+            check_entrypoint(entrypoint, f"{name} run", failures)
+        for evidence in figure.get("evidence", []):
+            require_local(str(evidence), f"{name} evidence", tracked, failures)
+        for case_id in figure.get("case_ids", []):
+            if case_id not in case_ids:
+                fail(f"{name} refers to unknown case id {case_id}", failures)
+            elif valid_number:
+                figures_by_case[case_id].add(number)
+        for asset_id in figure.get("external_asset_ids", []):
+            if asset_id not in asset_ids:
+                fail(f"{name} refers to unknown external asset {asset_id}", failures)
+    expected_numbers = set(range(1, len(figures) + 1))
+    if numbers != expected_numbers:
+        fail(f"{label} figure manifest numbers are {sorted(numbers)}, "
+             f"expected 1--{len(expected_numbers)}", failures)
+    manifest_sequence = [
+        None if figure.get("placeholder", False) else figure.get("output")
+        for figure in figures
+    ]
+    if manifest_sequence != sequence:
+        fail(f"{label} manifest figure order does not match the LaTeX "
+             f"figure-environment order: manifest={manifest_sequence}, "
+             f"document={sequence}", failures)
+    actual_outputs = {output for output in sequence if output is not None}
+    if outputs != actual_outputs:
+        fail(f"{label}/manifest figure mismatch: "
+             f"manifest-only={sorted(outputs - actual_outputs)}, "
+             f"document-only={sorted(actual_outputs - outputs)}", failures)
+    return outputs, sequence, figures_by_case
 
 
 def main() -> int:
@@ -207,73 +276,15 @@ def main() -> int:
             if relative_target in tracked:
                 fail(f"external asset is duplicated in Git: {relative_target}", failures)
 
-    figure_numbers: set[int] = set()
-    outputs: set[str] = set()
     case_ids = {case["id"] for case in data.get("cases", [])}
-    figures_by_case = {case_id: set() for case_id in case_ids}
-    for figure in data.get("figures", []):
-        number = figure.get("number")
-        if not isinstance(number, int) or number in figure_numbers:
-            fail(f"invalid or duplicate manuscript figure number: {number!r}", failures)
-        else:
-            figure_numbers.add(number)
-        placeholder = figure.get("placeholder", False)
-        if not isinstance(placeholder, bool):
-            fail(f"Figure {number} placeholder flag is not boolean", failures)
-        output = figure.get("output")
-        if placeholder:
-            if output is not None:
-                fail(f"placeholder Figure {number} must not declare an output", failures)
-        elif not isinstance(output, str) or not output:
-            fail(f"Figure {number} has no output", failures)
-        else:
-            outputs.add(output)
-            require_local(output, f"Figure {number} output", tracked, failures)
-        for key in ("run", "render"):
-            if key in figure:
-                entrypoint = require_local(str(figure[key]), f"Figure {number} {key}", tracked, failures)
-                check_entrypoint(entrypoint, f"Figure {number} {key}", failures)
-        for run_path in figure.get("runs", []):
-            entrypoint = require_local(str(run_path), f"Figure {number} run", tracked, failures)
-            check_entrypoint(entrypoint, f"Figure {number} run", failures)
-        for evidence in figure.get("evidence", []):
-            require_local(str(evidence), f"Figure {number} evidence", tracked, failures)
-        for case_id in figure.get("case_ids", []):
-            if case_id not in case_ids:
-                fail(f"Figure {number} refers to unknown case id {case_id}", failures)
-            else:
-                figures_by_case[case_id].add(number)
-        for asset_id in figure.get("external_asset_ids", []):
-            if asset_id not in asset_ids:
-                fail(f"Figure {number} refers to unknown external asset {asset_id}", failures)
-
-    expected_numbers = set(range(1, len(data.get("figures", [])) + 1))
-    if figure_numbers != expected_numbers:
-        fail(
-            f"figure manifest numbers are {sorted(figure_numbers)}, "
-            f"expected 1--{len(expected_numbers)}",
-            failures,
-        )
-
-    manuscript_sequence = manuscript_figure_sequence(failures)
-    manifest_sequence = [
-        None if figure.get("placeholder", False) else figure.get("output")
-        for figure in data.get("figures", [])
-    ]
-    if manifest_sequence != manuscript_sequence:
-        fail(
-            "manifest figure order does not match the LaTeX figure-environment order: "
-            f"manifest={manifest_sequence}, manuscript={manuscript_sequence}",
-            failures,
-        )
-    manuscript_outputs = {output for output in manuscript_sequence if output is not None}
-    if outputs != manuscript_outputs:
-        fail(
-            "manuscript/manifest figure mismatch: "
-            f"manifest-only={sorted(outputs - manuscript_outputs)}, "
-            f"manuscript-only={sorted(manuscript_outputs - outputs)}",
-            failures,
-        )
+    outputs, manuscript_sequence, figures_by_case = check_figure_map(
+        data.get("figures", []), data["paper"], "manuscript", case_ids,
+        asset_ids, tracked, failures,
+    )
+    supplementary_outputs, supplementary_sequence, supplementary_by_case = check_figure_map(
+        data.get("supplementary_figures", []), data["supporting_information"],
+        "supplementary", case_ids, asset_ids, tracked, failures,
+    )
 
     retained_outputs: set[str] = set()
     for figure in data.get("retained_figure_assets", []):
@@ -282,11 +293,15 @@ def main() -> int:
         require_local(output, "retained figure output", tracked, failures)
         renderer = require_local(str(figure["render"]), "retained figure renderer", tracked, failures)
         check_entrypoint(renderer, "retained figure renderer", failures)
+        for evidence in figure.get("evidence", []):
+            require_local(str(evidence), "retained figure evidence", tracked, failures)
     png_outputs = {
         path.relative_to(PAPER_ROOT).as_posix()
         for path in (PAPER_ROOT / "figures/png").glob("*.png")
     }
-    documented_outputs = outputs | retained_outputs
+    documented_outputs = outputs | supplementary_outputs | retained_outputs
+    if retained_outputs & (outputs | supplementary_outputs):
+        fail("archived figure assets overlap current document figures", failures)
     if png_outputs != documented_outputs:
         fail(
             "undocumented/orphan PNG mismatch: "
@@ -314,6 +329,19 @@ def main() -> int:
                 f"expected {sorted(figures_by_case[case['id']])}",
                 failures,
             )
+        declared_supplementary = case.get("supplementary_figures", [])
+        if (
+            not isinstance(declared_supplementary, list)
+            or any(type(number) is not int for number in declared_supplementary)
+            or declared_supplementary != sorted(set(declared_supplementary))
+        ):
+            fail(f"case {case['id']} has an invalid supplementary figure list", failures)
+        elif set(declared_supplementary) != supplementary_by_case[case["id"]]:
+            fail(
+                f"case {case['id']} reverse supplementary figure map is "
+                f"{declared_supplementary}, expected "
+                f"{sorted(supplementary_by_case[case['id']])}", failures,
+            )
     found_cases = discovered_cases()
     if found_cases != declared_case_paths:
         fail(
@@ -331,7 +359,8 @@ def main() -> int:
     print(
         f"Reproducibility audit passed: {len(manuscript_sequence)} manuscript figure "
         f"environments ({len(outputs)} raster-backed, "
-        f"{manifest_sequence.count(None)} placeholder), "
+        f"{manuscript_sequence.count(None)} placeholder), "
+        f"{len(supplementary_sequence)} supplementary figures, "
         f"{len(retained_outputs)} retained figure assets, {len(declared_case_paths)} cases, "
         f"and {len(asset_ids)} external assets are fully classified."
     )

@@ -11,7 +11,8 @@ Geometry palette rule:
 Figure targets:
 
 - `fig01_1d_retardation.png`
-- `fig02_2d_fractures.png`
+- `pb_fractures_400s.png` (manuscript Figure 10)
+- `pb_breakthrough.png` (Supplementary Figure 1)
 - `fig03_3d_kelvin.png`
 - `fig04_3d_estaillades.png`
 - `fig05_solver_workflow.png`
@@ -31,12 +32,14 @@ Current staged figures:
   - two-panel 1D analytical validation figure
   - left: normalized aqueous profile vs cell-averaged analytical reference
   - right: normalized surface loading vs cell-averaged linear-limit reference
-- `fig02_2d_fractures.png`
+- `pb_fractures_400s.png`
   - three-panel 2D results figure for Pb²⁺ / Dzombak–Morel HFO
   - left: fracture geometry
-  - middle: log-scale Pb²⁺ / C_in at `t = 20000` (4 decades, fracture vs. micropore contrast)
-  - right: log-scale Hfo_sOPb⁺/Hfo_s,total strong-site occupancy at `t = 20000`
-  - uses the higher-load Pb case (`C_in = 10^-3 mol m^-3`), showing strong but incomplete retardation by HFO
+  - middle: log-scale Pb²⁺ / C_in at `t = 400 s`
+  - right: log-scale Hfo_sOPb⁺/Hfo_s,total strong-site occupancy at `t = 400 s`
+  - standard HFO site densities, Pb inlet `10^-3 mol L^-1`, and kinematic pressure drop `2.5e-4 m²/s²`
+- `pb_breakthrough.png`
+  - outlet free-Pb breakthrough and integrated uptake on both HFO site types through `t = 1000 s`
 - `fig03_3d_kelvin.png`
   - five-panel Kelvin competition figure, t = 120 s
   - top: segmented geometry
@@ -66,15 +69,18 @@ Current staged figures:
   - native 5 µm Pe = 1 aqueous and sorbed Li fields at `x/L = 0.625`
   - resolved grains are masked and no display averaging is applied
 
-The LaTeX draft references the current PNG outputs and uses a framed placeholder
-for Figure 9 until the standardized sweep data are supplied.
+All 14 main figures and Supplementary Figure 1 use tracked PNGs. Figure 9 uses
+the verified Pe-sweep comparison. The superseded high-density
+`fig02_2d_fractures.png` remains archived with its historical provenance.
 
 Repeatable figure commands:
 
 - 1D validation figures:
   - `../scripts/render_1d_validation_figures.sh`
-- 2D fracture figure:
-  - `../scripts/render_2d_fractures_figure.sh`
+- Current 2D fracture map and supplementary uptake figure, from the paper root:
+  - `python figures/pb/render.py /tmp/pb-plots`
+- Archived high-density 2D fracture figure only:
+  - `../scripts/render_2d_fractures_figure.sh`, using the historical case at commit `1b09d1c`
 - Kelvin Mn/Mg figures:
   - `../scripts/render_kelvin_mnmg_figures.sh`
 - Estaillades figures:
@@ -88,14 +94,14 @@ Repeatable figure commands:
 - all core manuscript figures with completed outputs available:
   - `../scripts/render_core_manuscript_figures.sh`
 
-The authoritative Figure 1--14 mapping, including historical filename
+The authoritative main, supplementary, and archived figure mapping, including historical filename
 numbering that differs from manuscript order, is `../../reproducibility_manifest.json`.
 The compact human-readable table is `../README.md`.
 
 ## Accepted non-Kelvin provenance check
 
-The authoritative machine-readable manifest for accepted Figures 2, 3, 10,
-13, and 14 is `../accepted_nonkelvin_provenance.json`. It binds each retained PNG to
+The historical machine-readable manifest for accepted Figures 2, 3, 13, 14,
+and the archived high-density Pb image is `../accepted_nonkelvin_provenance.json`. It binds each retained PNG to
 its material data, renderer sources, and case-specific evidence without
 rewriting the historical provenance schemas. From the repository root, run:
 
@@ -106,3 +112,5 @@ validate_accepted_nonkelvin_artifacts.sh
 The command runs the fail-closed verifier and its tampering tests. It is also
 run before the normal manuscript build. The manifest is hand maintained; the
 verifier never discovers files or updates hashes.
+The same command checks `../pb/SHA256SUMS` for the current standard-density
+Pb data and the two current Pb figures.
