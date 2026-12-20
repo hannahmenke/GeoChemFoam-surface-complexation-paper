@@ -256,18 +256,21 @@ references. From the repository root, the provenance verifier is run with
 ./validate_accepted_nonkelvin_artifacts.sh
 \end{verbatim}
 This command runs the verifier tests and validates
-\texttt{figures/accepted\_nonkelvin\_provenance.json}. The manifest binds the
-1D, original fracture, and Estaillades figures to their source data, renderers,
-sidecars, and evidence records by path, size, and SHA-256.
+\texttt{figures/accepted\_nonkelvin\_provenance.json}. The manifest links the
+1D benchmark and Estaillades figures to their source data, rendering scripts
+and supporting records through file paths, sizes and SHA-256 checksums.
 
 The case-level entry point for the 1D benchmark is
 \texttt{runPhase8AnalyticalBenchmark.sh} in
 \nolinkurl{cases/1d_linear_retardation}. The mesh and timestep sequences are
 reproduced by \texttt{runConvergenceStudy.sh}; the resulting metrics and exact
 runtime identities are retained in \texttt{convergence\_results.json} and
-\texttt{convergence\_provenance.json}. The fracture maps and uptake curves reported here are documented in
+\texttt{convergence\_provenance.json}. The fracture maps and uptake curves are documented in
 \nolinkurl{figures/pb/README.md} and verified against
-\nolinkurl{figures/pb/SHA256SUMS}. The fracture and Estaillades cases are
+\nolinkurl{figures/pb/SHA256SUMS}. The Kelvin cell figures and the
+cross-sectional concentration profiles for Estaillades are documented in
+\nolinkurl{figures/exchange/README.md}, with corresponding checksums provided
+in \nolinkurl{figures/exchange/SHA256SUMS}. The fracture and Estaillades cases are
 run through the \texttt{runAll.sh} scripts in
 \nolinkurl{cases/2d_4StraightFractures} and \nolinkurl{cases/3d_estaillades},
 each of which also provides separate mesh, flow, reactive-transport,
