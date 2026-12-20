@@ -75,7 +75,6 @@
   "runtime": {
     "root": "${GCFOAM_RUNTIME_ROOT}",
     "commit": "3c4a34326b5573d76d48664093a1933a5a65b316",
-    "branch": "codex/paper-candidate-pr53-10f-adapter-a43",
     "dirty": true,
     "status_porcelain": [
       " M ThirdParty/PhreeqcRM"

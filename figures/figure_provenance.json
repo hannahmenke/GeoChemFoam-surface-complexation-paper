@@ -704,7 +704,6 @@
         "support_rank_fields_sha256": "121d8a422a48088736c49c4ce102f3cbdb9dcdc4a1bcafbb10f5aa5ecac0b0db"
       },
       "runtime": {
-        "branch": "codex/paper-candidate-pr53-10f-adapter-a43",
         "commit": "3c4a34326b5573d76d48664093a1933a5a65b316",
         "dirty": true,
         "dirty_paths": [

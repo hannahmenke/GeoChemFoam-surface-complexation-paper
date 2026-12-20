@@ -68,3 +68,12 @@ published data should receive a DOI-backed deposit before manuscript release.
 Historical run snapshots may mention local runtime files that are not part of
 this public repository. Such references are represented by environment-variable
 placeholders rather than exposing a workstation path.
+
+## Runtime branch labels
+
+The current 1D retardation and legacy Pb fracture run records and the
+associated Pb figure record omit the runtime branch name. The runtime
+commit IDs, working-tree status and artifact hashes are unchanged.
+The checksums in the current manifests cover these edited copies.
+The original records and their checksums are preserved at
+`tipm-submitted` (commit `88f454285595472bb62d5bb80ca789ae720403d9`).

@@ -167,7 +167,6 @@
   "runtime": {
     "root": "${GCFOAM_RUNTIME_ROOT}",
     "commit": "92145f07807af4f49c36ef8ede209e76d330ee26",
-    "branch": "codex/test-phreeqcrm-surface-batching",
     "dirty": true,
     "dirty_paths": [
       "ThirdParty/PhreeqcRM"

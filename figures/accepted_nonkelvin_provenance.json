@@ -77,8 +77,8 @@
       "media_type": "application/json",
       "path": "cases/1d_linear_retardation/run_provenance.json",
       "role": "provenance_record",
-      "sha256": "906d8450c82e73c917d73c4f6d7a7f86d9d4b8a0417aba9dbb72578f314fba76",
-      "size_bytes": 17626
+      "sha256": "8338ba9c65263434086ab7f822dbf5c17c7ffb6cfc585e5bf673ae772589891d",
+      "size_bytes": 17571
     },
     {
       "id": "provenance-estaillades-run",

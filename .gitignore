@@ -17,9 +17,6 @@ __pycache__/
 /arXiv-2610.19057.zip
 /TiPM_cover_letter.docx
 
-# Detached local validation runs
-.codex-runs/
-
 # Case-generated numerical results remain local or in external run archives
 /cases/**/results/
 /tutorials/reactiveTransport/**/results/
