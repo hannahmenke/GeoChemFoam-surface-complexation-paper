@@ -62,7 +62,7 @@ def render():
         linewidth=1.8,
         marker="o",
         markersize=4.5,
-        label=f"{args.background_label} release",
+        label=f"{args.background_label} excess",
     )
     ax1b.axhline(0.0, color="0.25", linewidth=0.9)
     ax1b.set_ylabel(f"{args.background_label} excess [%]")
@@ -71,7 +71,7 @@ def render():
         [line_target, line_background],
         [line_target.get_label(), line_background.get_label()],
         fontsize=9,
-        loc="lower right",
+        loc="center right",
     )
 
     ax2 = axes[1]

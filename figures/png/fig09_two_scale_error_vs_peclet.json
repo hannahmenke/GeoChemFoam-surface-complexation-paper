@@ -8,10 +8,11 @@
   },
   "renderer": {
     "path": "cases/two_scale_micromodel_sorption_validation/scripts/plot_paper_validation_figures.py",
-    "commit": "9e20ad0ba7fc166f77cbd11d900b64a48d809b42"
+    "original_commit": "9e20ad0ba7fc166f77cbd11d900b64a48d809b42",
+    "sha256": "889ce6ee3c63ac2b88e8d233a7459dc13e4e4c39073b17114d60c7c76a11df16"
   },
   "outputs": {
-    "png_sha256": "08d5c833c85ef9548e287cce288258979a686c383d92a5bafb7a3f0da53447cc"
+    "png_sha256": "fb406d25f984c0bc9c2269a3f5ea159088acdf6371cf2ca4f2c091e7b39176e9"
   },
   "plotted_values_percent": [
     {
@@ -51,7 +52,7 @@
       "sorbed_map_dissimilarity": "7.4193193699834126e-06"
     }
   ],
-  "rendered_utc": "2026-10-13T14:56:35+00:00",
+  "rendered_utc": "2026-12-20T21:20:34+00:00",
   "values_csv": "figures/png/fig09_two_scale_error_vs_peclet.csv",
   "values_csv_sha256": "ce3cb4d3e7b9865cc08bc29c5515cb366aa6facb1915c564014a0eb385ed80e9"
 }

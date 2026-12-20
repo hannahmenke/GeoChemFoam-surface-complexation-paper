@@ -49,7 +49,7 @@ for ax, i, l in zip(axes, [1, 2, 4], "abc"):
         ax.plot(x, q, color=c, lw=1.8, label=n)
         ax.plot(cross(q), 0.5, m, color=c, ms=6, mec="white", mew=0.6)
 axes[0].set_ylabel("Normalised pore-volume mean")
-axes[1].legend(
+axes[0].legend(
     fontsize=9, loc="center right", bbox_to_anchor=(1, 0.72), framealpha=0.94
 )
 fig.savefig("estaillades_profiles.png", dpi=300)

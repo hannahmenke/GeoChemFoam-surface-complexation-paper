@@ -240,6 +240,16 @@ def plot_error_summary(
     records.sort(key=lambda row: row["pe"])
     if not records:
         raise ValueError("At least one metric file is required")
+    render_error_summary(records, output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with (output_dir / "paper_error_vs_peclet.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(records[0]))
+        writer.writeheader()
+        writer.writerows(records)
+    return records
+
+
+def render_error_summary(records: list[dict[str, float]], output_dir: Path) -> None:
     pe = np.array([row["pe"] for row in records])
 
     aqueous_color = "#0b4f6c"
@@ -273,18 +283,11 @@ def plot_error_summary(
 
     for label, ax in zip("ab", axes):
         ax.text(
-            0.025, 0.96, label, transform=ax.transAxes,
+            0.025, 0.88, label, transform=ax.transAxes,
             ha="left", va="top", fontsize=10, weight="bold",
         )
-    axes[0].legend(loc="best", framealpha=0.9)
+    axes[0].legend(loc="center right", bbox_to_anchor=(1, 0.34), framealpha=0.9)
     save_figure(fig, output_dir / "paper_error_vs_peclet")
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-    with (output_dir / "paper_error_vs_peclet.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(records[0]))
-        writer.writeheader()
-        writer.writerows(records)
-    return records
 
 
 def assert_acceptance(
