@@ -104,6 +104,19 @@ skipping_online_resource {
 rm -- "$export_dir/main.source.tex"
 sed -i 's|figures/png/||g' "$export_dir/main.tex"
 
+# The supplement follows the main text in this export, so its figures
+# continue the manuscript numbering. Keep journal-only references out.
+sed -i \
+    -e 's|Online Resource~1 (Fig\.~1)|Figure~\\ref{fig:pbTime}|g' \
+    -e 's|Online Resource~1 (Fig\.~2)|Figure~\\ref{fig:kelvinProfiles}|g' \
+    -e 's|Fig\.~3 in Online Resource~1|Fig.~\\ref{fig:estailladesProfiles}|g' \
+    -e 's|Online Resource~1|the Supplementary Information|g' \
+    "$export_dir/main.tex"
+if rg -n 'Online Resource|Supplementary Information \(Fig\.|Fig\.~[0-9]+ in the Supplementary Information' "$export_dir/main.tex"; then
+    echo "Unconverted supplementary reference in arXiv export" >&2
+    exit 2
+fi
+
 # Use unique, manuscript-order figure names in the flat arXiv source.  The
 # repository names are intentionally preserved in the source tree; only the
 # exported copies and their includegraphics references are renamed here.
@@ -130,12 +143,23 @@ sed -i \
 # Build the bibliography in the isolated export workspace.  The generated
 # .bbl is then inlined through \input below, so the published arXiv package
 # has no \bibliography command and does not require a BibTeX stage.
+if command -v pdflatex >/dev/null && command -v bibtex >/dev/null; then
+    engine=pdflatex
+elif command -v tectonic >/dev/null; then
+    engine=tectonic
+else
+    echo "Install pdflatex and bibtex, or Tectonic, to export arXiv sources." >&2
+    exit 2
+fi
 (
     cd "$export_dir"
-    pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex \
-        > main.bib-build.log
-    bibtex main > main.bibtex.log
-)
+    if [[ "$engine" == tectonic ]]; then
+        tectonic --keep-logs --keep-intermediates main.tex
+    else
+        pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+        bibtex main
+    fi
+) >&2
 [[ -s "$export_dir/main.bbl" ]] || {
     echo "BibTeX did not generate main.bbl" >&2
     exit 2
@@ -155,21 +179,21 @@ if rg -n '(^|[[:space:]{}])/(home|tmp|var|workspace)/' "$export_dir/main.bbl"; t
     exit 2
 fi
 
-# Verify that the final source is self-contained and compiles with pdflatex
-# alone.  These passes intentionally run after the bibliography command has
-# been replaced by the generated .bbl input.
+# Compile again without BibTeX or the original bibliography inputs.
 (
     cd "$export_dir"
-    pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex \
-        > main.pdflatex-1.log
-    pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex \
-        > main.pdflatex-2.log
-    pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex \
-        > main.pdflatex-3.log
-)
-if rg -n 'Citation .* undefined|There were undefined references|undefined citations' \
-    "$export_dir/main.pdflatex-3.log" "$export_dir/main.log"; then
-    echo "Unresolved citation/reference remained after pdflatex-only build" >&2
+    rm -- references.bib sn-basic.bst
+    if [[ "$engine" == tectonic ]]; then
+        tectonic --pass tex --reruns 3 --keep-logs --keep-intermediates main.tex
+    else
+        for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+        done
+    fi
+) >&2
+if rg -n 'Citation .* undefined|There were undefined references|undefined citations|multiply defined' \
+    "$export_dir/main.log"; then
+    echo "Unresolved or duplicate reference in arXiv export" >&2
     exit 2
 fi
 

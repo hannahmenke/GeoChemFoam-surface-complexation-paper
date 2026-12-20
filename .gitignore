@@ -13,6 +13,10 @@ __pycache__/
 *.pdf
 *.synctex.gz
 
+# Generated submission archive and signed correspondence
+/arXiv-2610.19057.zip
+/TiPM_cover_letter.docx
+
 # Detached local validation runs
 .codex-runs/
 

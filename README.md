@@ -93,6 +93,22 @@ brew install tectonic bash coreutils findutils gnu-sed
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:/opt/homebrew/opt/findutils/libexec/gnubin:/opt/homebrew/opt/gnu-sed/libexec/gnubin:/opt/homebrew/bin:$PATH"
 ```
 
+### arXiv replacement
+
+Run `./export_arxiv.sh /tmp/arXiv-2610.19057.zip` with a new output path.
+The script uses pdfLaTeX and BibTeX when available, falling back to Tectonic.
+It combines the paper and supplement, converts Online Resource 1 citations
+to internal references, and checks the build with the generated bibliography.
+The ZIP contains 17 figures, `main.tex`, `main.bbl` and `sn-jnl.cls`.
+The journal sources retain separate figure numbering.
+
+The SHA-256 of the [arXiv:2610.19057](https://arxiv.org/abs/2610.19057)
+replacement archive built with Tectonic on 20 December 2026 is
+`a249b7d643db27ec939d345ec0fc8a6028de3a53852d8438527c750aa0db4377`.
+Different TeX or ZIP toolchains may produce different archive bytes.
+
+### Release checks
+
 Before release, audit the complete case/figure map:
 
 ```bash
