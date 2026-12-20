@@ -7,6 +7,8 @@ surface-complexation paper.
 Generated case results are not tracked. They must be produced locally from the
 case entry points or recovered from the checksum-bound external run archives.
 
+The revised Pb fracture figures have [retained plotting data and run details](figures/pb/README.md). The [runnable fracture case](cases/2d_4StraightFractures) uses these revised conditions. Its README identifies the archived inputs and evidence.
+
 The material was extracted from
 [`hannahmenke/GeoChemFoam-v-dev`](https://github.com/hannahmenke/GeoChemFoam-v-dev)
 at commit `0d750971f84070be2cd669b713cc09d0adf48296`. The simulations require a

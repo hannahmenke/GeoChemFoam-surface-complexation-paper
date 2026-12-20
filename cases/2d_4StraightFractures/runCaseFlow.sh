@@ -1,9 +1,10 @@
 #!/bin/bash
+set -eo pipefail
 
 ###### USERS INPUT ############################################################
 
 ## Define the total number of iterations of the simulation
-TotalTime=500
+TotalTime=1000
 
 #### END OF USER INPUT #######################################################
 

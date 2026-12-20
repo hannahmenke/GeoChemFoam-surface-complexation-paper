@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "fatal_error": false,
+  "max_courant": 0.301229369821497,
+  "times": {
+    "100": {
+      "total_dissolved_Pb_mol": 6.382698759201192e-09,
+      "sorbed_Pb_mol": 8.931235487902046e-10,
+      "free_Pb_max_M": 0.0009969130278974466,
+      "total_Pb_max_M": 0.001062535940721815,
+      "actual_pH_min": 4.9226329576099,
+      "actual_pH_max": 7.8972169932826,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.158,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.158,
+      "strong_occupancy_max": 0.9998391147116064,
+      "total_Pb_above_nominal_inlet_cells": 2108
+    },
+    "200": {
+      "total_dissolved_Pb_mol": 1.2956499074377277e-08,
+      "sorbed_Pb_mol": 1.471048964039947e-09,
+      "free_Pb_max_M": 0.0009978363579245515,
+      "total_Pb_max_M": 0.001064910495214006,
+      "actual_pH_min": 4.9180764925399,
+      "actual_pH_max": 7.9738489555029,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.554,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.554,
+      "strong_occupancy_max": 0.999889012947094,
+      "total_Pb_above_nominal_inlet_cells": 4754
+    },
+    "300": {
+      "total_dissolved_Pb_mol": 1.9601500847791063e-08,
+      "sorbed_Pb_mol": 1.976457386437067e-09,
+      "free_Pb_max_M": 0.0009983546667327772,
+      "total_Pb_max_M": 0.0010669171031444785,
+      "actual_pH_min": 4.9182763557749,
+      "actual_pH_max": 8.005721134775,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.89,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.89,
+      "strong_occupancy_max": 0.9999121792435749,
+      "total_Pb_above_nominal_inlet_cells": 6892
+    },
+    "400": {
+      "total_dissolved_Pb_mol": 2.6149825478445197e-08,
+      "sorbed_Pb_mol": 2.577717702542792e-09,
+      "free_Pb_max_M": 0.0009986866077698884,
+      "total_Pb_max_M": 0.001068805041342086,
+      "actual_pH_min": 4.9186176492148,
+      "actual_pH_max": 8.0104791712622,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.97,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.97,
+      "strong_occupancy_max": 0.9999257662060808,
+      "total_Pb_above_nominal_inlet_cells": 8792
+    },
+    "500": {
+      "total_dissolved_Pb_mol": 3.251325091794096e-08,
+      "sorbed_Pb_mol": 3.2368324419711296e-09,
+      "free_Pb_max_M": 0.0009989162050339073,
+      "total_Pb_max_M": 0.001070669515348033,
+      "actual_pH_min": 4.8204871500093,
+      "actual_pH_max": 7.9981592126982,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+      "strong_occupancy_max": 0.99993477002221,
+      "total_Pb_above_nominal_inlet_cells": 10470
+    },
+    "600": {
+      "total_dissolved_Pb_mol": 3.8358428331617173e-08,
+      "sorbed_Pb_mol": 3.730127753489368e-09,
+      "free_Pb_max_M": 0.0009990836406423371,
+      "total_Pb_max_M": 0.0010725575308183103,
+      "actual_pH_min": 4.8090924732404,
+      "actual_pH_max": 7.9904796085419,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+      "strong_occupancy_max": 0.9999412020541552,
+      "total_Pb_above_nominal_inlet_cells": 12038
+    },
+    "700": {
+      "total_dissolved_Pb_mol": 4.3694944868678686e-08,
+      "sorbed_Pb_mol": 4.144513168511929e-09,
+      "free_Pb_max_M": 0.0009992105784037842,
+      "total_Pb_max_M": 0.001074495677338434,
+      "actual_pH_min": 4.7965582599662,
+      "actual_pH_max": 7.9791059123491,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+      "strong_occupancy_max": 0.9999460347857573,
+      "total_Pb_above_nominal_inlet_cells": 13324
+    },
+    "800": {
+      "total_dissolved_Pb_mol": 4.864597886804304e-08,
+      "sorbed_Pb_mol": 4.528077558671743e-09,
+      "free_Pb_max_M": 0.0009993096991069137,
+      "total_Pb_max_M": 0.00107650007740124,
+      "actual_pH_min": 4.7528200113283,
+      "actual_pH_max": 8.0041643786335,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+      "strong_occupancy_max": 0.9999497987555612,
+      "total_Pb_above_nominal_inlet_cells": 14132
+    },
+    "900": {
+      "total_dissolved_Pb_mol": 5.330701194022505e-08,
+      "sorbed_Pb_mol": 4.900483144763136e-09,
+      "free_Pb_max_M": 0.0009993889067044998,
+      "total_Pb_max_M": 0.0010785806307510159,
+      "actual_pH_min": 4.722896896114,
+      "actual_pH_max": 8.0213169117328,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+      "strong_occupancy_max": 0.999952809537932,
+      "total_Pb_above_nominal_inlet_cells": 14832
+    },
+    "1000": {
+      "total_dissolved_Pb_mol": 5.7711846411923966e-08,
+      "sorbed_Pb_mol": 5.271807802834373e-09,
+      "free_Pb_max_M": 0.0009994533833396846,
+      "total_Pb_max_M": 0.0010807430356178805,
+      "actual_pH_min": 4.672422547624,
+      "actual_pH_max": 8.0320636041994,
+      "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+      "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+      "strong_occupancy_max": 0.9999552674950619,
+      "total_Pb_above_nominal_inlet_cells": 15444
+    }
+  },
+  "notes": [
+    "Checkpoint SOLUTION_RAW totals are moles per representative bulk litre; inventories scale by physical cell volume / 0.001 m3.",
+    "Free Pb2+ and total elemental Pb are reported separately. No original-paper comparison is inferred from this pilot."
+  ]
+}

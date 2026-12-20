@@ -1,0 +1,36 @@
+{
+  "previous_peak_cell_site_ratio": 1.000001898832921,
+  "area_max_relative_error": 2.220446049250313e-16,
+  "site_ratio_range": [
+    1.000001841831759,
+    1.0000041323371975
+  ],
+  "max_actual_occupancy": 0.9999534231082304,
+  "cells_over_nominal": 0,
+  "aqueous_species_max_difference_M": 1.0495077029659683e-16,
+  "before": {
+    "total_dissolved_Pb_mol": 5.771184820578533e-08,
+    "sorbed_Pb_mol": 5.271820319409003e-09,
+    "free_Pb_max_M": 0.0009994533832417445,
+    "total_Pb_max_M": 0.0010807430315400554,
+    "actual_pH_min": 4.672422351625,
+    "actual_pH_max": 8.0320614299775,
+    "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+    "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+    "strong_occupancy_max": 1.016365179686895,
+    "total_Pb_above_nominal_inlet_cells": 15444
+  },
+  "after": {
+    "total_dissolved_Pb_mol": 5.7711846411923966e-08,
+    "sorbed_Pb_mol": 5.271807802834373e-09,
+    "free_Pb_max_M": 0.0009994533833396846,
+    "total_Pb_max_M": 0.0010807430356178805,
+    "actual_pH_min": 4.672422547624,
+    "actual_pH_max": 8.0320636041994,
+    "free_Pb_front_fraction_at_1pct_inlet": 0.998,
+    "total_Pb_front_fraction_at_1pct_nominal_inlet": 0.998,
+    "strong_occupancy_max": 0.9999552674950619,
+    "total_Pb_above_nominal_inlet_cells": 15444
+  },
+  "peak_across_outputs": 0.9999552674950619
+}

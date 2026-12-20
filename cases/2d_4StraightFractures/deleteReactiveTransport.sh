@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Delete solver log files
-rm -f *RT.out createASurfReactive.out createASurfIntrinsicReactive.out run_provenance.json
+rm -f *RT.out createASurfReactive.out createASurfIntrinsicReactive.out pb_run_provenance.json
 
 # Delete floating-point time directories at the case root (serial/reconstructed)
 rm -rf *e-* 0.*

@@ -5,7 +5,7 @@ set -euo pipefail
 # Explicit-aSurf, fixed-eps cases do not use the solver's auxiliary normalized gradient.
 export FOAM_SIGFPE="${FOAM_SIGFPE:-false}"
 
-repo_root="$(cd "$(dirname "$0")"/../../../.. && pwd)"
+repo_root="$(cd "$(dirname "$0")"/../.. && pwd)"
 
 if [ -f /usr/local/anaconda3/etc/profile.d/conda.sh ]; then
     set +e
@@ -20,9 +20,10 @@ fi
 # shellcheck disable=SC1090
 source "$repo_root/cases/configure_runtime.sh"
 
-TotalTime="${TOTAL_TIME:-20000}"
-WriteTimestep="${WRITE_TIMESTEP:-2000}"
-runTimestep="${RUN_TIMESTEP:-4}"
+python validate_item1_setup.py
+TotalTime="${TOTAL_TIME:-1000}"
+WriteTimestep="${WRITE_TIMESTEP:-100}"
+runTimestep="${RUN_TIMESTEP:-0.25}"
 
 cp system/controlDict1 system/controlDict
 sed -i "s/TotalTime/$TotalTime/g" system/controlDict
@@ -32,7 +33,7 @@ sed -i "s/runTimestep/$runTimestep/g" system/controlDict
 cp system/fvSolution1 system/fvSolution
 
 python "$repo_root/cases/case_provenance.py" record-run-config \
-    --manifest run_provenance.json \
+    --manifest pb_run_provenance.json \
     --case-dir . \
     --control-dict system/controlDict \
     --thermo-file constant/thermoPhysicalProperties

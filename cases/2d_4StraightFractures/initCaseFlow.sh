@@ -1,4 +1,5 @@
 #!/bin/bash
+set -eo pipefail
 
 ###### USERS INPUT ############################################################
 
@@ -7,8 +8,8 @@
 boundary_type="pressure_drop"
 #Enter value (m^3/s) if boundary_type is flow_rate, otherwise put 0
 flowRate=0 #4.2e-9
-#Enter value (Pa) if boundary_type is pressure-drop, otherwise put 0 
-pressureDrop=0.00005 
+# Kinematic pressure drop (m2/s2)
+pressureDrop=0.00025
 #fluid kinematic viscosity (m2/s)
 Visc=1e-6
 

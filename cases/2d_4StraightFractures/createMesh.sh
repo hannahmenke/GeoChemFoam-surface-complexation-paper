@@ -1,6 +1,7 @@
 #!/bin/bash
+set -eo pipefail
 
-repo_root="$(cd "$(dirname "$0")"/../../../.. && pwd)"
+repo_root="$(cd "$(dirname "$0")"/../.. && pwd)"
 
 ###### USERS INPUT ############################################################
 

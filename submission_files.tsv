@@ -16,7 +16,7 @@ sections/07_discussion.tex	07_discussion.tex
 sections/08_conclusions.tex	08_conclusions.tex
 figures/png/fig01_1d_retardation.png	fig01_1d_retardation.png
 figures/png/fig01_1d_retardation.json	fig01_1d_retardation.json
-figures/png/fig02_2d_fractures.png	fig02_2d_fractures.png
+figures/png/pb_fractures_400s.png	pb_fractures_400s.png
 figures/png/fig03_3d_kelvin.png	fig03_3d_kelvin.png
 figures/png/fig04_3d_estaillades.png	fig04_3d_estaillades.png
 figures/png/fig05_solver_workflow.png	fig05_solver_workflow.png
@@ -30,3 +30,4 @@ figures/png/fig10_hm12_surface_area_validation.json	fig10_hm12_surface_area_vali
 figures/png/fig10_two_scale_pe1_fields.png	fig10_two_scale_pe1_fields.png
 figures/png/fig11_3d_external_surface_area_validation.png	fig11_3d_external_surface_area_validation.png
 figures/png/fig12_two_scale_lithium_nested_geometries.png	fig12_two_scale_lithium_nested_geometries.png
+figures/png/pb_breakthrough.png	pb_breakthrough.png

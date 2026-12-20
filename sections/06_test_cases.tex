@@ -26,9 +26,10 @@ the \texttt{GeoChem.dat} database distributed with GeoChemFoam.
 The 1D benchmark is presented in Section~\ref{sec:1D} and uses a prescribed
 uniform Darcy velocity $U_D = 10^{-6}\ \mathrm{m\,s^{-1}}$; the 2D and 3D
 image-based cases use a velocity field from a \texttt{simpleDBSFoam} flow
-calculation with kinematic pressure drop
-$\Delta p = 5\times10^{-5}\ \mathrm{m^{2}\,s^{-2}}$ and kinematic viscosity
-$\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
+calculation with kinematic viscosity $\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
+The kinematic pressure drop is $2.5\times10^{-4}\ \mathrm{m^{2}\,s^{-2}}$
+in the fracture network and $5\times10^{-5}\ \mathrm{m^{2}\,s^{-2}}$ in
+both 3D cases.
 
 \begin{table}[htbp]
     \centering
@@ -59,7 +60,7 @@ $\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
         $D$ (m$^{2}$\,s$^{-1}$) & $10^{-11}$ & $10^{-9}$ & $10^{-9}$ & $10^{-9}$ \\
         Reactive-area input (m$^{-1}$) & $10^{5}$ & $10^{5}$ & $10^{5}$ & $10^{5}$ \\
         $\Delta t$ (s) & $0.25$ & $0.25$ & $4$ & $2$ \\
-        $t_{\mathrm{end}}$ (s) & $80$ & $20000$ & $120$ & $120$ \\
+        $t_{\mathrm{end}}$ (s) & $80$ & $1000$ & $120$ & $120$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -112,7 +113,7 @@ $\nu = 10^{-6}\ \mathrm{m^{2}\,s^{-1}}$.
             & Sr$^{2+}$, Ca$^{2+}$ \\
         Site density $N_k$ (mol\,m$^{-2}$)
             & $2.4\times10^{-6}$
-            & Hfo$_s$: $2\times10^{-4}$;\enspace Hfo$_w$: $6\times10^{-3}$
+            & Hfo$_s$: $9.38\times10^{-8}$\newline Hfo$_w$: $3.75\times10^{-6}$
             & Hfo$_s$: $2\times10^{-4}$;\enspace Hfo$_w$: $6\times10^{-3}$
             & $2.4\times10^{-6}$ \\
         Surface $\log K$
@@ -181,17 +182,20 @@ engineered permeable reactive barriers where HFO is the sorbent phase.
 The chemistry represents equilibrium Pb$^{2+}$ sorption on HFO using the
 Dzombak-Morel two-site model \citep{dzombak1990surface}. The strong-site
 reaction has $\log K = +4.65$, compared with $+0.30$ for the weak-site
-reaction, whereas weak sites are thirty times more abundant. Pb$^{2+}$ enters
+reaction, whereas weak sites outnumber strong sites by a factor of 40.
+The site densities follow from 0.005~mol of strong sites and 0.2~mol of
+weak sites per mole of Fe over $5.33\times10^4$~m$^2$ per mole of Fe
+\citep{dzombak1990surface}. Pb$^{2+}$ enters
 a Pb-free domain at $C_{\mathrm{in}} = 10^{-3}$~mol~L$^{-1}$ and pH~7.
 
 Flow is directed from the left inlet to the right outlet along $+x$, with
-kinematic pressure fixed at $5\times10^{-5}$ and $0$~m$^2$\,s$^{-2}$ on the
+kinematic pressure fixed at $2.5\times10^{-4}$ and $0$~m$^2$\,s$^{-2}$ on the
 respective faces. Velocity is zero-gradient at the inlet and outlet and
 no-slip at the lateral walls. The inlet fixes Pb$^{2+}$, Cl$^{-}$, H$^{+}$,
 and OH$^{-}$ to the inflow composition, while the dissolved fields are
 zero-gradient at the outlet and lateral walls; the front and back patches are
-empty. At pH~7 the HFO sites retard dissolved Pb$^{2+}$, which reaches most of
-the domain by $t=20000$~s. The total reactive-area field combines the
+empty. The transport equation advances free Pb$^{2+}$, and PHREEQC
+partitions Pb locally among aqueous species and HFO surface complexes. The total reactive-area field combines the
 reconstructed interface for micropore 1 $\rightarrow$ pore 2 with the
 microporous-phase end member $s_{\mathrm{micro}}=10^{5}\ \mathrm{m^{-1}}$.
 The label-1 phase has $\phi_{\mathrm{micro}}=0.4$, and mixed-cell contributions
@@ -199,22 +203,27 @@ are weighted by its geometric fraction $f_{\mathrm{micro}}$.
 
 Figure~\ref{fig:2DFractures} shows the segmented geometry,
 Pb$^{2+}/C_{\mathrm{in}}$, and the strong-site occupancy
-Hfo$_s$\allowbreak OPb$^+$/\allowbreak Hfo$_{s,\mathrm{tot}}$ at $t=20000$~s. Dissolved Pb$^{2+}$
+Hfo$_s$\allowbreak OPb$^+$/\allowbreak Hfo$_{s,\mathrm{tot}}$ at $t=400$~s.
+At this time, free Pb$^{2+}$ reaches 1\% of the inlet concentration
+as far as 48.5~mm along the 50~mm domain, while only 32.4\% of the cells
+reach this threshold. Dissolved Pb$^{2+}$
 concentrations are higher along the open fracture channels than in the
-surrounding microporous matrix. Strong-site occupancy is greatest near the
-inlet and is locally enhanced in microporous material at fracture
-intersections.
+surrounding microporous matrix. Strong sites approach saturation near the inlet and in
+the microporous material adjacent to the fractures, particularly
+beyond the downstream ends of the two longitudinal fractures.
+The supplementary information reports breakthrough and uptake on both
+site types over the full 1000~s simulation.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\linewidth]{figures/png/fig02_2d_fractures.png}
+    \includegraphics[width=\linewidth]{figures/png/pb_fractures_400s.png}
     \caption{Dissolved Pb$^{2+}$ and strong-site occupancy in the 2D
-    fracture-network case at $t=20000$~s. Left: segmented geometry, with
+    fracture-network case at $t=400$~s. Left: segmented geometry, with
     microporous material in blue and open fracture space in white.
     Middle: Pb$^{2+}$/$C_{\mathrm{in}}$. Right:
     Hfo$_s$OPb$^+$/Hfo$_{s,\mathrm{tot}}$. Both are shown with logarithmic
-    colour normalisation, and cells with zero reactive area are masked, leaving
-    the open fracture geometry visible.}
+    colour normalisation. The occupancy panel masks cells with zero reactive
+    area, leaving the open fracture geometry visible.}
     \label{fig:2DFractures}
 \end{figure}
 
@@ -248,7 +257,7 @@ Mg$^{2+}$ is present at $10^{-3}$~mol~L$^{-1}$ both in the initial water and at
 the inlet, and Mn$^{2+}$ enters at $10^{-5}$~mol~L$^{-1}$ into a domain that
 starts free of it. The surface sites are first equilibrated with the Mg-bearing
 background water, so incoming Mn$^{2+}$ must displace part of the Mg inventory
-in order to load the sites. Site densities are as in the 2D case, and
+in order to load the sites. The Kelvin case uses the site densities listed in Table~\ref{tab:chemParams}, and
 $a_{\mathrm{surf}}^{\mathrm{intrinsic}} = 10^{5}$~m$^{-1}$ in the micropore phase.
 
 Figure~\ref{fig:3DKelvin} shows the geometry, volume renders of the two

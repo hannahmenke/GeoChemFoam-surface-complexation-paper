@@ -145,9 +145,13 @@ advances only the chemistry cells held by that rank. Each case is decomposed
 according to the \texttt{NPX}, \texttt{NPY}, and \texttt{NPZ} entries in its
 \texttt{system} directory. Every case uses its case-local
 \texttt{constant/GeoChem.dat} database. The image-based cases use kinematic
-viscosity $\nu = 10^{-6}$~m$^2$\,s$^{-1}$ and kinematic pressure drop
-$\Delta p = 5\times10^{-5}$~m$^2$\,s$^{-2}$, and write output every 10~s for the 1D
-benchmark, 2000~s for the fracture case, and 20~s for the Estaillades case.
+viscosity $\nu = 10^{-6}$~m$^2$\,s$^{-1}$ and kinematic pressure drops
+of $2.5\times10^{-4}$~m$^2$\,s$^{-2}$ in the fracture network and
+$5\times10^{-5}$~m$^2$\,s$^{-2}$ in the 3D cases. Output intervals are
+10~s for the 1D benchmark, 100~s for the fracture case and 20~s for the
+Estaillades case. In the fracture case, the surface area and site amounts
+are transferred to PHREEQC with 17 significant digits to preserve the
+prescribed site inventory during repeated chemistry updates.
 
 \subsection{Checkpoint and Restart Lifecycle}
 
@@ -192,6 +196,32 @@ relocation of area, so the agreement is in integrated response rather than
 pointwise. The last accepted checkpoint covers $0.489\%$ of the configured
 $203.53$~s horizon, so the test establishes early material-response agreement.
 
+\section{Pb breakthrough and uptake in the fracture network}
+
+The flow-weighted outlet concentration of free Pb$^{2+}$ rises from less
+than 1\% of the inlet concentration at 400~s to 6.1\% at 500~s and 35.3\%
+at 1000~s (Fig.~\ref{fig:pbTime}). Despite their lower affinity for Pb,
+the more abundant weak sites account for 4.03~nmol of the 5.27~nmol
+increase in sorbed Pb by 1000~s.
+
+The elemental Pb balance integrates advective and diffusive fluxes of the
+transported Pb$^{2+}$ at every timestep and includes all dissolved Pb species
+and both sorbed Pb complexes in the inventory. Over 1000~s, 71.6172~nmol
+enter the domain, 8.6332~nmol leave and the inventory increases by
+62.9836~nmol. The absolute residual is 0.000575\% of the cumulative input.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/png/pb_breakthrough.png}
+    \caption{Pb transport and uptake in the four-fracture network.
+    (a)~Flow-weighted outlet concentration of free Pb$^{2+}$ relative to
+    its inlet concentration. (b)~Change in the amount of Pb bound to
+    strong and weak HFO sites relative to the initial state, integrated
+    over the reactive surface. Symbols indicate outputs at 100~s intervals.}
+    \label{fig:pbTime}
+\end{figure}
+\FloatBarrier
+
 \section{Reproducibility and Provenance Entry Points}
 
 The paper directory contains self-contained case definitions and source-data
@@ -201,7 +231,7 @@ references. From the repository root, the provenance verifier is run with
 \end{verbatim}
 This command runs the verifier tests and validates
 \texttt{figures/accepted\_nonkelvin\_provenance.json}. The manifest binds the
-reported 1D, fracture, and Estaillades figures to their source data, renderers,
+1D, original fracture, and Estaillades figures to their source data, renderers,
 sidecars, and evidence records by path, size, and SHA-256.
 
 The case-level entry point for the 1D benchmark is
@@ -209,7 +239,9 @@ The case-level entry point for the 1D benchmark is
 \nolinkurl{cases/1d_linear_retardation}. The mesh and timestep sequences are
 reproduced by \texttt{runConvergenceStudy.sh}; the resulting metrics and exact
 runtime identities are retained in \texttt{convergence\_results.json} and
-\texttt{convergence\_provenance.json}. The fracture and Estaillades cases are
+\texttt{convergence\_provenance.json}. The fracture maps and uptake curves reported here are documented in
+\nolinkurl{figures/pb/README.md} and verified against
+\nolinkurl{figures/pb/SHA256SUMS}. The fracture and Estaillades cases are
 run through the \texttt{runAll.sh} scripts in
 \nolinkurl{cases/2d_4StraightFractures} and \nolinkurl{cases/3d_estaillades},
 each of which also provides separate mesh, flow, reactive-transport,
