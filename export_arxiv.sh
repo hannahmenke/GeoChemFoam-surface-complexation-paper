@@ -118,11 +118,13 @@ sed -i \
     -e 's|{fig10_two_scale_pe1_fields.png}|{figure08.png}|g' \
     -e 's|{fig09_two_scale_error_vs_peclet.png}|{figure09.png}|g' \
     -e 's|{pb_fractures_400s.png}|{figure10.png}|g' \
-    -e 's|{fig03_3d_kelvin.png}|{figure11.png}|g' \
-    -e 's|{fig07_kelvin_temporal.png}|{figure12.png}|g' \
+    -e 's|{kelvin_6s.png}|{figure11.png}|g' \
+    -e 's|{kelvin_series.png}|{figure12.png}|g' \
     -e 's|{fig04_3d_estaillades.png}|{figure13.png}|g' \
     -e 's|{fig08_estaillades_temporal.png}|{figure14.png}|g' \
     -e 's|{pb_breakthrough.png}|{figure15.png}|g' \
+    -e 's|{kelvin_profiles.png}|{figure16.png}|g' \
+    -e 's|{estaillades_profiles.png}|{figure17.png}|g' \
     "$export_dir/main.tex"
 
 # Build the bibliography in the isolated export workspace.  The generated
@@ -192,14 +194,14 @@ mapfile -t figure_refs < <(
         | sed -E 's/.*\{(figure[0-9]{2}\.png)\}/\1/' \
         | LC_ALL=C sort
 )
-if [[ "${#figure_refs[@]}" -ne 15 ]]; then
-    echo "Expected exactly 15 figure references, found ${#figure_refs[@]}" >&2
+if [[ "${#figure_refs[@]}" -ne 17 ]]; then
+    echo "Expected exactly 17 figure references, found ${#figure_refs[@]}" >&2
     exit 2
 fi
-for figure_number in $(seq -w 1 15); do
+for figure_number in $(seq -w 1 17); do
     expected="figure${figure_number}.png"
     if [[ "${figure_refs[$((10#$figure_number - 1))]}" != "$expected" ]]; then
-        echo "Figure references are not exactly figure01.png through figure15.png" >&2
+        echo "Figure references are not exactly figure01.png through figure17.png" >&2
         exit 2
     fi
 done
@@ -211,7 +213,7 @@ fi
 # manuscript-order raster figures are published.  Build inputs and logs stay
 # in the temporary workspace and are never added to the archive.
 package_files=(main.tex main.bbl sn-jnl.cls)
-for figure_number in $(seq -w 1 15); do
+for figure_number in $(seq -w 1 17); do
     package_files+=("figure${figure_number}.png")
 done
 for package_file in "${package_files[@]}"; do
@@ -220,7 +222,7 @@ for package_file in "${package_files[@]}"; do
         exit 2
     }
 done
-if [[ "${#package_files[@]}" -ne 18 ]]; then
+if [[ "${#package_files[@]}" -ne 20 ]]; then
     echo "Unexpected final package file count" >&2
     exit 2
 fi

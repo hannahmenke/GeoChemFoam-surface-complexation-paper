@@ -1,5 +1,7 @@
 # Figure Manifest
 
+Current Kelvin Figures 11 and 12 use `kelvin_6s.png` and `kelvin_series.png`. Supplementary Figures 2 and 3 use `kelvin_profiles.png` and `estaillades_profiles.png`. Run `figures/exchange/render.sh /tmp/exchange-plots` from the paper root. The previous Kelvin records below describe the archived case.
+
 ## Figure 2
 
 - target file:
@@ -90,7 +92,7 @@
 ## Figure 11
 
 - target file:
-  - `fig03_3d_kelvin.png`
+  - `fig03_3d_kelvin.png` (archived high-density map)
 - section:
   - Test Cases / Simple 3D
 - content:
@@ -181,7 +183,7 @@
 ## Figure 12
 
 - target file:
-  - `fig07_kelvin_temporal.png`
+  - `fig07_kelvin_temporal.png` (archived high-density series)
 - section:
   - Test Cases / Simple 3D
 - content:

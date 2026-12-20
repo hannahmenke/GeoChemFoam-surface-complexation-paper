@@ -15,8 +15,10 @@ figures/png/fig12_two_scale_lithium_nested_geometries.png	figure07.png
 figures/png/fig10_two_scale_pe1_fields.png	figure08.png
 figures/png/fig09_two_scale_error_vs_peclet.png	figure09.png
 figures/png/pb_fractures_400s.png	figure10.png
-figures/png/fig03_3d_kelvin.png	figure11.png
-figures/png/fig07_kelvin_temporal.png	figure12.png
+figures/png/kelvin_6s.png	figure11.png
+figures/png/kelvin_series.png	figure12.png
 figures/png/fig04_3d_estaillades.png	figure13.png
 figures/png/fig08_estaillades_temporal.png	figure14.png
 figures/png/pb_breakthrough.png	figure15.png
+figures/png/kelvin_profiles.png	figure16.png
+figures/png/estaillades_profiles.png	figure17.png

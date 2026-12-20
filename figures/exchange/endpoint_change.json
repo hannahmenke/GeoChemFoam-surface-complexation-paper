@@ -1,0 +1,21 @@
+{
+  "original_end_s": 120,
+  "end_s": 48,
+  "control_changed_utc": "2026-12-20T16:12:47Z",
+  "reason": "Four pore volumes for the transient exchange demonstration",
+  "restart": false,
+  "old_and_new_sha256": {
+    "system/controlDict": [
+      "f14cb20c5577ab93acca2631072d64ff7ca83ffef5077b421176c15386e8b76b",
+      "e124099a2ee88e6b89396b8e8bb3f1c59c30032d3c98c87e22fff72392b879d2"
+    ],
+    "verify.py": [
+      "7c64a8f69ff1a81f4660f25e7c8e15ba4b0d48b8a4661b4b3e8a4e6e1adbbac4",
+      "adac4fa6225cee0e30ec09c920a3701d8f44f0661a941fc08f3a519418ca0549"
+    ],
+    "run.sh": [
+      "4606b5fac1b619d40f4ae25da358fae237963f1fd3271e02a55801453bbb15b6",
+      "47c9bc51571d2b4c194f50614bf1fc943333531b2c26d56558a2eb8873b71013"
+    ]
+  }
+}

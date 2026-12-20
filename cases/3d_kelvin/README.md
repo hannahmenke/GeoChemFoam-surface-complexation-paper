@@ -24,10 +24,10 @@
 ## Surface Model
 
 - two-site Dzombak-Morel hydrous ferric oxide (HFO) surface complexation
-- strong sites: `Surf_s = 2e-7 kmol/m2` in the OpenFOAM dictionary,
-  equivalent to `2e-4 mol/m2`
-- weak sites: `Surf_w = 6e-6 kmol/m2` in the OpenFOAM dictionary,
-  equivalent to `6e-3 mol/m2`
+- strong sites: `Surf_s = 9.380863039399625e-11 kmol/m2` in the OpenFOAM dictionary,
+  equivalent to `9.38e-8 mol/m2`
+- weak sites: `Surf_w = 3.752345215759851e-9 kmol/m2` in the OpenFOAM dictionary,
+  equivalent to `3.75e-6 mol/m2`
 - target species: Mn2+
 - competing background species: Mg2+
 - initial and inlet Mg2+: `1e-3 mol/L`
@@ -47,7 +47,7 @@ the injected Mn-bearing front is preferentially captured from Mg-rich water.
 
 The paper-local executable case is
 `tutorials/reactiveTransport/reactiveTransportDBSFoam/3DKelvinSurfaceComplexation`.
-Run the full case from that directory:
+Use the precision-corrected runtime described in `figures/exchange/README.md`. Run the full case from that directory.
 
 ```bash
 export GCFOAM_RUNTIME_ROOT=/absolute/path/to/reviewed-runtime
@@ -56,9 +56,9 @@ export KELVIN_EXPECTED_GCFOAM_TREE=/reviewed/GeoChemFoam/tree
 export KELVIN_EXPECTED_PHREEQCRM_GITLINK=/reviewed/superproject/gitlink
 export KELVIN_EXPECTED_PHREEQCRM_COMMIT=/reviewed/PHREEQCRM/commit
 export KELVIN_EXPECTED_PHREEQCRM_TREE=/reviewed/PHREEQCRM/tree
-export TOTAL_TIME=/reviewed/stage/endpoint
-export WRITE_TIMESTEP=/reviewed/stage/interval
-export RUN_TIMESTEP=/accepted/timestep
+export TOTAL_TIME=48
+export WRITE_TIMESTEP=3
+export RUN_TIMESTEP=0.02
 ./runAll.sh
 ```
 
@@ -69,12 +69,12 @@ production settings.
 
 ## Figures
 
-- `figures/png/fig03_3d_kelvin.png`
-- `figures/png/fig07_kelvin_temporal.png`
+- `figures/png/kelvin_6s.png`
+- `figures/png/kelvin_series.png`
 
-Regenerate both figures after a completed run with:
+Regenerate the figures from retained data as follows. For fresh solver fields see `figures/exchange/README.md`.
 
 ```bash
 KELVIN_REPO_ROOT="$(git rev-parse --show-toplevel)"
-"$KELVIN_REPO_ROOT/figures/scripts/render_kelvin_mnmg_figures.sh"
+"$KELVIN_REPO_ROOT/figures/exchange/render.sh" /tmp/exchange-plots
 ```

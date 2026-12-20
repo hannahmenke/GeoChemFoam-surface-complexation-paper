@@ -261,7 +261,7 @@ def densities(path: Path) -> dict[str, float]:
         name: float(value)
         for name, value in re.findall(r"(Surf_[sw])\s+([0-9.eE+\-]+)\s*;", block.group(1))
     }
-    if result != {"Surf_s": 2e-7, "Surf_w": 6e-6}:
+    if result != {"Surf_s": 9.380863039399625e-11, "Surf_w": 3.752345215759851e-09}:
         raise SystemExit(f"Wrong surface densities: {result}")
     return result
 
@@ -982,7 +982,7 @@ def run_config(args: argparse.Namespace) -> None:
         missing_start = [name for name in REQUIRED_INITIAL_FIELDS if not (start_dir / name).is_file()]
         if missing_start:
             raise SystemExit(f"Incomplete restart fields in {start_dir}: {missing_start}")
-        for name, expected in (("Surf_s", 2e-7), ("Surf_w", 6e-6)):
+        for name, expected in (("Surf_s", 9.380863039399625e-11), ("Surf_w", 3.752345215759851e-09)):
             path = start_dir / name
             if uniform(path) != expected:
                 raise SystemExit(f"Wrong master field: {path}")

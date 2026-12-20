@@ -9,3 +9,4 @@ python3 "$script_dir/figures/scripts/test_verify_accepted_figure_provenance.py"
 python3 "$script_dir/figures/scripts/verify_accepted_figure_provenance.py"
 
 (cd "$script_dir" && sha256sum --check --quiet figures/pb/SHA256SUMS)
+(cd "$script_dir" && sha256sum --check --quiet figures/exchange/SHA256SUMS)

@@ -1,7 +1,7 @@
 # Figure reproduction map
 
 The manuscript uses 14 numbered figure environments and the supporting
-information contains one figure. Historical file prefixes
+information contains three figures. Historical file prefixes
 do not always match the final manuscript number; use this table or
 `../reproducibility_manifest.json` rather than inferring numbers from filenames.
 
@@ -17,11 +17,15 @@ do not always match the final manuscript number; use this table or
 | 8 | `png/fig10_two_scale_pe1_fields.png` | checksum-bound Pe=1 outputs | `cases/two_scale.../scripts/reproduce_paper_validation.py` |
 | 9 | `png/fig09_two_scale_error_vs_peclet.png` | verified ARCHER2 Pe sweep | `cases/two_scale.../scripts/reproduce_paper_validation.py` |
 | 10 | `png/pb_fractures_400s.png` | standard-density Pb fracture run; retained data in `pb/` | `pb/render.py` |
-| 11 | `png/fig03_3d_kelvin.png` | `tutorials/.../3DKelvinSurfaceComplexation` | `scripts/render_kelvin_mnmg_figures.sh` |
-| 12 | `png/fig07_kelvin_temporal.png` | `tutorials/.../3DKelvinSurfaceComplexation` | `scripts/render_kelvin_mnmg_figures.sh` |
+| 11 | `png/kelvin_6s.png` | `tutorials/.../3DKelvinSurfaceComplexation` | `exchange/render.sh` |
+| 12 | `png/kelvin_series.png` | `tutorials/.../3DKelvinSurfaceComplexation` | `exchange/render.sh` |
 | 13 | `png/fig04_3d_estaillades.png` | `cases/3d_estaillades` | `scripts/render_estaillades_figures.sh` |
 | 14 | `png/fig08_estaillades_temporal.png` | `cases/3d_estaillades` | `scripts/render_estaillades_figures.sh` |
 | SI 1 | `png/pb_breakthrough.png` | standard-density Pb fracture run; retained data in `pb/` | `pb/render.py` |
+| SI 2 | `png/kelvin_profiles.png` | Kelvin checkpoints | `exchange/render.sh` |
+| SI 3 | `png/estaillades_profiles.png` | Estaillades cross-sections | `exchange/render.sh` |
+
+The original high-density Kelvin images and their renderer remain archived. See [exchange data](exchange/README.md) for current reproduction commands.
 
 From the repository root, `python figures/pb/render.py /tmp/pb-plots`
 regenerates both current Pb figures from the checksum-bound retained data.

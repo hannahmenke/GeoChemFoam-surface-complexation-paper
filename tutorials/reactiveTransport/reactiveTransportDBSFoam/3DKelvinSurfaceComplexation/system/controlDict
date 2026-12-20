@@ -23,13 +23,13 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         120;
+endTime         48;
 
-deltaT          2;
+deltaT          0.02;
 
 writeControl    adjustableRunTime;
 
-writeInterval   4;
+writeInterval   3;
 
 purgeWrite      0;
 
@@ -47,5 +47,6 @@ runTimeModifiable yes;
 
 
 phreeqcRestartCheckpoints true;
+phreeqcRestoreCheckpoint false;
 
 // ************************************************************************* //

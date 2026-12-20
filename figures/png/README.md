@@ -1,5 +1,7 @@
 # Manuscript PNG Figures
 
+Current Kelvin Figures 11 and 12 use `kelvin_6s.png` and `kelvin_series.png`. Supplementary Figures 2 and 3 use `kelvin_profiles.png` and `estaillades_profiles.png`. Run `figures/exchange/render.sh /tmp/exchange-plots` from the paper root. The previous Kelvin records below describe the archived case.
+
 This directory is the staging location for manuscript PNG outputs.
 
 Geometry palette rule:
@@ -13,11 +15,11 @@ Figure targets:
 - `fig01_1d_retardation.png`
 - `pb_fractures_400s.png` (manuscript Figure 10)
 - `pb_breakthrough.png` (Supplementary Figure 1)
-- `fig03_3d_kelvin.png`
+- `fig03_3d_kelvin.png` (archived high-density map)
 - `fig04_3d_estaillades.png`
 - `fig05_solver_workflow.png`
 - `fig06_1d_breakthrough.png`
-- `fig07_kelvin_temporal.png`
+- `fig07_kelvin_temporal.png` (archived high-density series)
 - `fig08_estaillades_temporal.png`
 - `fig09_sphere_surface_area_validation.png`
 - `fig10_hm12_surface_area_validation.png`
@@ -40,7 +42,7 @@ Current staged figures:
   - standard HFO site densities, Pb inlet `10^-3 mol L^-1`, and kinematic pressure drop `2.5e-4 m²/s²`
 - `pb_breakthrough.png`
   - outlet free-Pb breakthrough and integrated uptake on both HFO site types through `t = 1000 s`
-- `fig03_3d_kelvin.png`
+- `fig03_3d_kelvin.png` (archived high-density map)
   - five-panel Kelvin competition figure, t = 120 s
   - top: segmented geometry
   - lower 2x2: dissolved Mn²⁺, dissolved Mg²⁺, ΔHFO-Mn, and displaced HFO-Mg
@@ -48,7 +50,7 @@ Current staged figures:
   - native-500³, 64-rank 3D volume renders at t = 40 s
   - grayscale segmented exterior, dissolved Sr²⁺ and Ca²⁺ over pore and micropore water,
     and max-normalised incremental adsorbed Sr (Surf_aSr⁺) in the reactive phase
-- `fig07_kelvin_temporal.png`
+- `fig07_kelvin_temporal.png` (archived high-density series)
   - two-panel temporal evolution for Kelvin Mn²⁺/Mg²⁺ competitive sorption
   - left: domain-mean Mg²⁺ excess above background and Mn²⁺/C_in vs time
   - right: normalised incremental HFO-Mn and displaced HFO-Mg domain-mean vs time

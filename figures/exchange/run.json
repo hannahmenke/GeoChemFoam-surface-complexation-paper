@@ -1,0 +1,36 @@
+{
+  "runtime_source_commit": "3c4a34326b5573d76d48664093a1933a5a65b316",
+  "phreeqcrm_source_commit": "a43de2c1d1dd5c0f93489d560fa3cd3e94646471",
+  "runtime_sha256": {
+    "reactiveTransportDBSFoam": "ec3080e3c066b87970218c8ef14c982fc082a3e3dbe70124c958365cb99033e3",
+    "libreactionThermophysicalModelsGCFOAM.so": "58d2ddd9254d619732a1209c951d883a3ca732ab3135d8fadb3ca87ecc931ed1",
+    "libPhreeqcRM.so": "9cd04adc55da9ae7f705d722af70f41be69087f52ca7db0ab61ce18eb8e35f79"
+  },
+  "area_m2": 0.00020493839606480999,
+  "pore_volume_m3": 6.939224000000004e-09,
+  "inflow_m3_s": 5.780822120049767e-10,
+  "outflow_m3_s": 5.780817845830426e-10,
+  "residence_s": 12.003870480519584,
+  "dt_s": 0.02,
+  "expected_Co_max": 0.7982977002226722,
+  "end_s": 48,
+  "write_interval_s": 3,
+  "flow_origin": "kelvin-showcase-local-20260908",
+  "kinematic_pressure_drop_m2_s2": 5e-05,
+  "mesh": [
+    200,
+    200,
+    200
+  ],
+  "ranks": [
+    2,
+    4,
+    4
+  ],
+  "site_density_kmol_m2": {
+    "Surf_s": 9.380863039399625e-11,
+    "Surf_w": 3.752345215759851e-09
+  },
+  "restore": false,
+  "precision_patch": "cases/2d_4StraightFractures/surface_precision.patch"
+}

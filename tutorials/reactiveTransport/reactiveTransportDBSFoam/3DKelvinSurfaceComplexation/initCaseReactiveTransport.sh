@@ -355,8 +355,8 @@ if CASE_IS_PARALLEL:
         write_species(template_path, proc_dir / "Surf_wO-", "Surf_wO-", surface_dims, "0", "zeroGradient", None)
         write_species(template_path, proc_dir / "Surf_wOMg+", "Surf_wOMg+", surface_dims, "0", "zeroGradient", None)
         write_species(template_path, proc_dir / "Surf_wOMn+", "Surf_wOMn+", surface_dims, "0", "zeroGradient", None)
-        write_species(template_path, proc_dir / "Surf_s", "Surf_s", surface_dims, "2e-7", "zeroGradient", None)
-        write_species(template_path, proc_dir / "Surf_w", "Surf_w", surface_dims, "6e-6", "zeroGradient", None)
+        write_species(template_path, proc_dir / "Surf_s", "Surf_s", surface_dims, "9.380863039399625e-11", "zeroGradient", None)
+        write_species(template_path, proc_dir / "Surf_w", "Surf_w", surface_dims, "3.752345215759851e-09", "zeroGradient", None)
 
 
         xs = x_starts[ipx]
@@ -394,8 +394,8 @@ else:
     write_species(template_path, zero_dir / "Surf_wO-", "Surf_wO-", surface_dims, "0", "zeroGradient", None)
     write_species(template_path, zero_dir / "Surf_wOMg+", "Surf_wOMg+", surface_dims, "0", "zeroGradient", None)
     write_species(template_path, zero_dir / "Surf_wOMn+", "Surf_wOMn+", surface_dims, "0", "zeroGradient", None)
-    write_species(template_path, zero_dir / "Surf_s", "Surf_s", surface_dims, "2e-7", "zeroGradient", None)
-    write_species(template_path, zero_dir / "Surf_w", "Surf_w", surface_dims, "6e-6", "zeroGradient", None)
+    write_species(template_path, zero_dir / "Surf_s", "Surf_s", surface_dims, "9.380863039399625e-11", "zeroGradient", None)
+    write_species(template_path, zero_dir / "Surf_w", "Surf_w", surface_dims, "3.752345215759851e-09", "zeroGradient", None)
 
     if asurf_intrinsic_global is not None:
         write_asurf_from_template(eps_path, zero_dir / "aSurfIntrinsic", "aSurfIntrinsic", asurf_intrinsic_global)

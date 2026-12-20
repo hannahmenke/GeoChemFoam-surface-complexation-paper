@@ -293,7 +293,7 @@ class PreparedRunnerTests(unittest.TestCase):
             before = (control.read_bytes(), solution.read_bytes())
 
             configure = (
-                root / "papers" / "scalarTransportDBSFoam-phreeqc-surface-complexation"
+                root
                 / "cases" / "configure_runtime.sh"
             )
             configure.parent.mkdir(parents=True)
@@ -341,7 +341,7 @@ class StagedRestartTests(unittest.TestCase):
         dictionaries = {
             "constant/transportProperties": "transport\n",
             "constant/thermoPhysicalProperties": (
-                "surfaceMasterDensities { Surf_s 2e-7; Surf_w 6e-6; }\n"
+                "surfaceMasterDensities { Surf_s 9.380863039399625e-11; Surf_w 3.752345215759851e-09; }\n"
             ),
             "constant/dynamicMeshDict": "dynamic\n",
             "constant/turbulenceProperties": "turbulence\n",
@@ -388,7 +388,7 @@ class StagedRestartTests(unittest.TestCase):
             "transport_control_template": PROVENANCE.file_record(control_template),
             "tracked_transport_control_template": PROVENANCE.file_record(tracked_template),
             "chemistry": {
-                "surface_master_densities_kmol_m2": {"Surf_s": 2e-7, "Surf_w": 6e-6},
+                "surface_master_densities_kmol_m2": {"Surf_s": 9.380863039399625e-11, "Surf_w": 3.752345215759851e-09},
                 "files": [PROVENANCE.file_record(chemistry)],
             },
             "realized_initialization_dictionaries": initialization_records,
@@ -403,7 +403,7 @@ class StagedRestartTests(unittest.TestCase):
     @staticmethod
     def _write_fields(directory: Path) -> None:
         for name in PROVENANCE.REQUIRED_INITIAL_FIELDS:
-            value = "2e-7" if name == "Surf_s" else "6e-6" if name == "Surf_w" else "0"
+            value = "9.380863039399625e-11" if name == "Surf_s" else "3.752345215759851e-09" if name == "Surf_w" else "0"
             (directory / name).write_text(f"internalField uniform {value};\n")
 
     def _write_control(

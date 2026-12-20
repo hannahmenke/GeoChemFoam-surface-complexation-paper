@@ -59,8 +59,8 @@ both 3D cases.
         Phase labels & bulk ($\epsilon=0.5$) & 1=micropore (r), 2=pore & 1=pore, 2=micropore (r) & 1=pore, 2=micropore (r), 3=solid \\
         $D$ (m$^{2}$\,s$^{-1}$) & $10^{-11}$ & $10^{-9}$ & $10^{-9}$ & $10^{-9}$ \\
         Reactive-area input (m$^{-1}$) & $10^{5}$ & $10^{5}$ & $10^{5}$ & $10^{5}$ \\
-        $\Delta t$ (s) & $0.25$ & $0.25$ & $4$ & $2$ \\
-        $t_{\mathrm{end}}$ (s) & $80$ & $1000$ & $120$ & $120$ \\
+        $\Delta t$ (s) & $0.25$ & $0.25$ & $0.02$ & $2$ \\
+        $t_{\mathrm{end}}$ (s) & $80$ & $1000$ & $48$ & $120$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -114,7 +114,7 @@ both 3D cases.
         Site density $N_k$ (mol\,m$^{-2}$)
             & $2.4\times10^{-6}$
             & Hfo$_s$: $9.38\times10^{-8}$\newline Hfo$_w$: $3.75\times10^{-6}$
-            & Hfo$_s$: $2\times10^{-4}$;\enspace Hfo$_w$: $6\times10^{-3}$
+            & Hfo$_s$: $9.38\times10^{-8}$\newline Hfo$_w$: $3.75\times10^{-6}$
             & $2.4\times10^{-6}$ \\
         Surface $\log K$
             & Ca: $-5.85$
@@ -255,41 +255,46 @@ complexing with strong sites:
 \end{align}
 Mg$^{2+}$ is present at $10^{-3}$~mol~L$^{-1}$ both in the initial water and at
 the inlet, and Mn$^{2+}$ enters at $10^{-5}$~mol~L$^{-1}$ into a domain that
-starts free of it. The surface sites are first equilibrated with the Mg-bearing
-background water, so incoming Mn$^{2+}$ must displace part of the Mg inventory
-in order to load the sites. The Kelvin case uses the site densities listed in Table~\ref{tab:chemParams}, and
+starts free of it. The surface is initially equilibrated with the Mg-bearing
+background water. Mn$^{2+}$ binds to both strong and weak sites, whereas
+Mg$^{2+}$ binds only to weak sites. The Kelvin case uses the site densities listed in Table~\ref{tab:chemParams}, and
 $a_{\mathrm{surf}}^{\mathrm{intrinsic}} = 10^{5}$~m$^{-1}$ in the micropore phase.
 
-Figure~\ref{fig:3DKelvin} shows the geometry, volume renders of the two
-competing dissolved species, and the adsorbed-amount changes at $t = 120$~s.
+Figure~\ref{fig:3DKelvin} shows the geometry, dissolved Mn$^{2+}$ and
+Mg$^{2+}$ fields, pH and changes in surface loading at $t=6$~s.
 Figure~\ref{fig:KelvinTemporal} follows the pore-volume weighted aqueous
 Mn$^{2+}$, the aqueous Mg$^{2+}$ released above the background concentration,
 and the surface-area-weighted strong- plus weak-site HFO loadings over the
-120~s simulation. The adsorbed-amount panel quantifies the competitive
-exchange: HFO-Mn accumulates behind the front, while the HFO-Mg inventory
-decreases wherever the Mn-bearing water has reached the sorbent.
+48~s simulation. At 12~s, strong sites account for 95\% of the net Mn
+uptake. On weak sites, the area-weighted mean Mg loading decreases by
+19.2~nmol~m$^{-2}$, while Mn loading increases by only 1.56~nmol~m$^{-2}$.
+The local pH falls to 6.79 in the Mn-bearing region. The excess of Mg
+release over Mn uptake on weak sites is consistent with proton competition
+as well as direct competition between the two cations. Proton release
+accompanying Mn$^{2+}$ complexation on strong sites may therefore promote
+Mg$^{2+}$ desorption from weak sites, coupling the two site populations
+through changes in aqueous pH. Supplementary
+Fig.~2 shows the cross-sectional pH and surface loading profiles.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\linewidth]{figures/png/fig03_3d_kelvin.png}
-    \caption{Competitive Mn$^{2+}$ and Mg$^{2+}$ sorption in the Kelvin case at
-    $t = 120$~s.
-    (a)~Segmented geometry: micropore diamond lattice in blue, pore space in grey.
-    (b)~Normalised dissolved Mn$^{2+}$ / $C_{\mathrm{in}}$; the advancing front enters
-    from the left.
-    (c)~Normalised dissolved Mg$^{2+}$ / $C_{\mathrm{init}}$.
-    (d)~Incremental adsorbed Mn, summed over strong and weak HFO sites,
-    concentrated in the microporous diamond-lattice channels.
-    (e)~Magnitude of the displaced adsorbed Mg, showing where Mn$^{2+}$ has
-    replaced part of the initially sorbed Mg$^{2+}$ inventory on weak HFO sites.}
+    \includegraphics[width=\linewidth]{figures/png/kelvin_6s.png}
+    \caption{Competitive Mn$^{2+}$ and Mg$^{2+}$ sorption in the Kelvin cell
+    at 6~s. (a)~Microporous lattice in blue and pore space in grey.
+    (b)~Dissolved Mn$^{2+}$ relative to its inlet concentration.
+    (c)~Dissolved Mg$^{2+}$ excess above the initial concentration.
+    (d)~Aqueous pH calculated from hydrogen-ion activity.
+    (e)~Increase in Mn loading on strong and weak sites combined.
+    (f)~Decrease in Mg loading on weak sites. Panels (c), (e) and (f)
+    show positive changes relative to the initial state.}
     \label{fig:3DKelvin}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\linewidth]{figures/png/fig07_kelvin_temporal.png}
+    \includegraphics[width=0.9\linewidth]{figures/png/kelvin_series.png}
     \caption{Temporal evolution of domain-mean fields for the Kelvin case
-    ($t = 0$ to $120$~s, sampled every $12$~s).
+    ($t = 0$ to $48$~s, sampled every $3$~s).
     Left: Mn$^{2+}$ normalised by the inlet concentration and the Mg$^{2+}$
     excess above the background concentration, both pore-volume weighted.
     Right: normalised signed change in surface-area-weighted adsorbed amount
@@ -327,10 +332,13 @@ than Ca$^{2+}$ ($\log K = -5.5$ against $-5.85$). The domain and the outlet
 boundary start at Ca$^{2+} = 10^{-3}$~mol~L$^{-1}$ with no Sr$^{2+}$, and the
 inlet carries Sr$^{2+} = 10^{-4}$~mol~L$^{-1}$ with no Ca$^{2+}$, both at pH~7.
 
-This produces a chromatographic exchange pattern in which a Ca$^{2+}$
-desorption wave precedes the Sr$^{2+}$ adsorption front, and Sr$^{2+}$ is
-retarded less than a single-species calculation would give because Ca$^{2+}$
-still competes for sites ahead of that front. Over the saved output sequence ($t = 0, 20, \ldots, 120$~s) the
+The dissolved Ca$^{2+}$ depletion front advances ahead of the Sr$^{2+}$
+front (Supplementary Fig.~3). At 40~s, the cross-sectional mean Ca$^{2+}$
+concentration falls to half its initial value 0.865~mm from the inlet,
+whereas Sr$^{2+}$ reaches half its inlet concentration at 0.798~mm. The
+separation between these positions increases from 0.067~mm at 40~s
+to 0.152~mm at 80~s.
+Over the saved output sequence ($t = 0, 20, \ldots, 120$~s) the
 porosity-weighted mean Sr$^{2+}$ concentration rises from zero to
 $0.865\,C_{\mathrm{in}}$ while the Ca$^{2+}$ concentration falls from
 $1.000$ to $0.095\,C_{\mathrm{init}}$. On the surface,

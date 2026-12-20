@@ -177,7 +177,7 @@
     },
     {
       "number": 11,
-      "output": "figures/png/fig03_3d_kelvin.png",
+      "output": "figures/png/kelvin_6s.png",
       "case_ids": [
         "tutorial-kelvin"
       ],
@@ -185,15 +185,21 @@
         "kelvin"
       ],
       "run": "tutorials/reactiveTransport/reactiveTransportDBSFoam/3DKelvinSurfaceComplexation/runAll.sh",
-      "render": "figures/scripts/render_kelvin_mnmg_figures.sh",
+      "render": "figures/exchange/render.sh",
       "evidence": [
-        "cases/3d_kelvin/README.md"
+        "figures/exchange/README.md",
+        "figures/exchange/SHA256SUMS",
+        "figures/exchange/kelvin_six.py",
+        "figures/exchange/compose6.py",
+        "figures/exchange/extract_ph6.py",
+        "figures/exchange/run.json"
       ],
-      "status": "case_and_renderer_tracked; solver_outputs_must_be_generated"
+      "status": "reproducible_from_tracked_checksum_bound_data",
+      "render_command": "figures/exchange/render.sh /tmp/exchange-plots"
     },
     {
       "number": 12,
-      "output": "figures/png/fig07_kelvin_temporal.png",
+      "output": "figures/png/kelvin_series.png",
       "case_ids": [
         "tutorial-kelvin"
       ],
@@ -201,11 +207,18 @@
         "kelvin"
       ],
       "run": "tutorials/reactiveTransport/reactiveTransportDBSFoam/3DKelvinSurfaceComplexation/runAll.sh",
-      "render": "figures/scripts/render_kelvin_mnmg_figures.sh",
+      "render": "figures/exchange/render.sh",
       "evidence": [
-        "cases/3d_kelvin/README.md"
+        "figures/exchange/README.md",
+        "figures/exchange/SHA256SUMS",
+        "figures/exchange/kelvin_series.csv",
+        "figures/exchange/fields.sha256",
+        "figures/exchange/endpoint_change.json",
+        "figures/exchange/temporal.py",
+        "figures/exchange/run.json"
       ],
-      "status": "case_and_renderer_tracked; solver_outputs_must_be_generated"
+      "status": "reproducible_from_tracked_checksum_bound_data",
+      "render_command": "figures/exchange/render.sh /tmp/exchange-plots"
     },
     {
       "number": 13,
@@ -277,6 +290,9 @@
       "figures": [
         13,
         14
+      ],
+      "supplementary_figures": [
+        3
       ]
     },
     {
@@ -326,6 +342,9 @@
       "figures": [
         11,
         12
+      ],
+      "supplementary_figures": [
+        2
       ]
     },
     {
@@ -371,6 +390,48 @@
       ],
       "status": "reproducible_from_tracked_checksum_bound_data",
       "render_command": "python figures/pb/render.py /tmp/pb-plots"
+    },
+    {
+      "number": 2,
+      "output": "figures/png/kelvin_profiles.png",
+      "case_ids": [
+        "tutorial-kelvin"
+      ],
+      "external_asset_ids": [
+        "kelvin"
+      ],
+      "run": "tutorials/reactiveTransport/reactiveTransportDBSFoam/3DKelvinSurfaceComplexation/runAll.sh",
+      "render": "figures/exchange/render.sh",
+      "evidence": [
+        "figures/exchange/README.md",
+        "figures/exchange/SHA256SUMS",
+        "figures/exchange/kelvin_12.npz",
+        "figures/exchange/ph.py",
+        "figures/exchange/acidity.py"
+      ],
+      "status": "reproducible_from_tracked_checksum_bound_data",
+      "render_command": "figures/exchange/render.sh /tmp/exchange-plots"
+    },
+    {
+      "number": 3,
+      "output": "figures/png/estaillades_profiles.png",
+      "case_ids": [
+        "paper-estaillades"
+      ],
+      "external_asset_ids": [
+        "estaillades-three-phase"
+      ],
+      "run": "cases/3d_estaillades/runAll.sh",
+      "render": "figures/exchange/render.sh",
+      "evidence": [
+        "figures/exchange/README.md",
+        "figures/exchange/SHA256SUMS",
+        "figures/exchange/profiles.npz",
+        "figures/exchange/profiles.py",
+        "figures/exchange/plot.py"
+      ],
+      "status": "reproducible_from_tracked_checksum_bound_data",
+      "render_command": "figures/exchange/render.sh /tmp/exchange-plots"
     }
   ],
   "retained_figure_assets": [
@@ -386,6 +447,20 @@
       "status": "archived_superseded_high_density_pb_run",
       "source_paper_commit": "1b09d1c142ff84ba3c822a689cf9a43f2eb07996",
       "superseded_by": "figures/png/pb_fractures_400s.png"
+    },
+    {
+      "output": "figures/png/fig03_3d_kelvin.png",
+      "render": "figures/scripts/render_kelvin_mnmg_figures.sh",
+      "source_paper_commit": "a36ae829e1a163181882db57aa0cb34102e55353",
+      "status": "archived_high_density_kelvin",
+      "superseded_by": "figures/png/kelvin_6s.png"
+    },
+    {
+      "output": "figures/png/fig07_kelvin_temporal.png",
+      "render": "figures/scripts/render_kelvin_mnmg_figures.sh",
+      "source_paper_commit": "a36ae829e1a163181882db57aa0cb34102e55353",
+      "status": "archived_high_density_kelvin",
+      "superseded_by": "figures/png/kelvin_series.png"
     }
   ]
 }

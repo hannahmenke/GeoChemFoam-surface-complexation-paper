@@ -70,8 +70,8 @@ surfaceMasters
 
 surfaceMasterDensities
 {
-	Surf_s 2e-7;
-	Surf_w 6e-6;
+	Surf_s 9.380863039399625e-11;
+	Surf_w 3.752345215759851e-09;
 };
 
 surfaceInitialSolutionId 1;
