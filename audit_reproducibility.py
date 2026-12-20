@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import re
 import stat
@@ -286,21 +287,36 @@ def main() -> int:
         "supplementary", case_ids, asset_ids, tracked, failures,
     )
 
-    retained_outputs: set[str] = set()
-    for figure in data.get("retained_figure_assets", []):
+    archived_outputs: set[str] = set()
+    for figure in data.get("archived_figure_assets", []):
         output = str(figure["output"])
-        retained_outputs.add(output)
-        require_local(output, "retained figure output", tracked, failures)
-        renderer = require_local(str(figure["render"]), "retained figure renderer", tracked, failures)
-        check_entrypoint(renderer, "retained figure renderer", failures)
+        archived_outputs.add(output)
+        commit = figure["source_paper_commit"]
+        if not HEX40.fullmatch(commit) or not HEX64.fullmatch(figure["sha256"]):
+            fail(f"invalid archived figure reference: {output}", failures)
+        elif figure["superseded_by"] not in outputs | supplementary_outputs:
+            fail(f"missing replacement for {output}", failures)
+        elif subprocess.run(["git", "cat-file", "-e", commit], cwd=REPO_ROOT,
+                            stderr=subprocess.DEVNULL).returncode == 0:
+            blob = subprocess.run(["git", "show", f"{commit}:{output}"],
+                                  cwd=REPO_ROOT, stdout=subprocess.PIPE)
+            if blob.returncode or hashlib.sha256(blob.stdout).hexdigest() != figure["sha256"]:
+                fail(f"archived figure checksum mismatch: {output}", failures)
+        elif subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"],
+                                     cwd=REPO_ROOT).strip() != b"true":
+            fail(f"missing archived figure commit: {commit}", failures)
+        else:
+            print(f"Shallow checkout: skipped historical image verification for {output}")
+        renderer = require_local(str(figure["render"]), "archived figure renderer", tracked, failures)
+        check_entrypoint(renderer, "archived figure renderer", failures)
         for evidence in figure.get("evidence", []):
-            require_local(str(evidence), "retained figure evidence", tracked, failures)
+            require_local(str(evidence), "archived figure evidence", tracked, failures)
     png_outputs = {
         path.relative_to(PAPER_ROOT).as_posix()
         for path in (PAPER_ROOT / "figures/png").glob("*.png")
     }
-    documented_outputs = outputs | supplementary_outputs | retained_outputs
-    if retained_outputs & (outputs | supplementary_outputs):
+    documented_outputs = outputs | supplementary_outputs
+    if archived_outputs & (outputs | supplementary_outputs):
         fail("archived figure assets overlap current document figures", failures)
     if png_outputs != documented_outputs:
         fail(
@@ -361,7 +377,7 @@ def main() -> int:
         f"environments ({len(outputs)} raster-backed, "
         f"{manuscript_sequence.count(None)} placeholder), "
         f"{len(supplementary_sequence)} supplementary figures, "
-        f"{len(retained_outputs)} retained figure assets, {len(declared_case_paths)} cases, "
+        f"{len(archived_outputs)} archived figure assets, {len(declared_case_paths)} cases, "
         f"and {len(asset_ids)} external assets are fully classified."
     )
     return 0

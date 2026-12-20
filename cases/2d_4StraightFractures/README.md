@@ -77,12 +77,12 @@ The renderer uses the fixed fracture geometry and reads the 400 s map and 0–10
   - the verifier and records are the bounded schema used for the accepted
     Figure 2 run; they predate the planned repository-wide common schema
 
-### Archived figure
+### Archived figure (Git history, commit `1b09d1c`)
 
 - `figures/png/fig02_2d_fractures.png`
   - populated from the `t = 20000` solver output
   - `1860 x 675` pixels
-  - SHA-256 `72380206ac6e03d7d86f53a4c27f57fc319459d8b1b7ffb469c7b2e836ecaf38`
+  - SHA-256 `59710d26fefc3140fe5627e6378a3b9f71c05ecd8192c8886ad46f19ce67cd86`
 
 For the archived 20000 s run only, regenerate its figure with
 

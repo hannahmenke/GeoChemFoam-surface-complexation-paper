@@ -434,33 +434,36 @@
       "render_command": "figures/exchange/render.sh /tmp/exchange-plots"
     }
   ],
-  "retained_figure_assets": [
+  "archived_figure_assets": [
     {
       "output": "figures/png/fig02_2d_fractures.png",
       "render": "figures/scripts/render_2d_fractures_figure.sh",
       "evidence": [
         "cases/2d_4StraightFractures/run_provenance.json",
         "figures/png/fig02_item2_validation_metrics.json",
-        "figures/accepted_nonkelvin_provenance.json",
-        "figures/figure_provenance.json"
+        "figures/figure_provenance.json",
+        "figures/pb/legacy.sha256"
       ],
       "status": "archived_superseded_high_density_pb_run",
       "source_paper_commit": "1b09d1c142ff84ba3c822a689cf9a43f2eb07996",
-      "superseded_by": "figures/png/pb_fractures_400s.png"
+      "superseded_by": "figures/png/pb_fractures_400s.png",
+      "sha256": "59710d26fefc3140fe5627e6378a3b9f71c05ecd8192c8886ad46f19ce67cd86"
     },
     {
       "output": "figures/png/fig03_3d_kelvin.png",
       "render": "figures/scripts/render_kelvin_mnmg_figures.sh",
       "source_paper_commit": "a36ae829e1a163181882db57aa0cb34102e55353",
       "status": "archived_high_density_kelvin",
-      "superseded_by": "figures/png/kelvin_6s.png"
+      "superseded_by": "figures/png/kelvin_6s.png",
+      "sha256": "094fca9ae5bd347ab26fb18ddba955cb831985b4c65199c78a3ee8cc814cbd1c"
     },
     {
       "output": "figures/png/fig07_kelvin_temporal.png",
       "render": "figures/scripts/render_kelvin_mnmg_figures.sh",
       "source_paper_commit": "a36ae829e1a163181882db57aa0cb34102e55353",
       "status": "archived_high_density_kelvin",
-      "superseded_by": "figures/png/kelvin_series.png"
+      "superseded_by": "figures/png/kelvin_series.png",
+      "sha256": "5292f7f179fb9a6465442f7445a5fefa0e30dd49cebf7525262bf3b48d67f417"
     }
   ]
 }

@@ -25,15 +25,14 @@ do not always match the final manuscript number; use this table or
 | SI 2 | `png/kelvin_profiles.png` | Kelvin checkpoints | `exchange/render.sh` |
 | SI 3 | `png/estaillades_profiles.png` | Estaillades cross-sections | `exchange/render.sh` |
 
-The original high-density Kelvin images and their renderer remain archived. See [exchange data](exchange/README.md) for current reproduction commands.
+The superseded Kelvin and Pb PNGs are available from Git history. Each entry in `archived_figure_assets` in `reproducibility_manifest.json` gives the source commit, path and SHA-256 digest. Use `git show COMMIT:PATH > /tmp/old.png` to retrieve an image. See [exchange data](exchange/README.md) for current reproduction commands.
 
 From the repository root, `python figures/pb/render.py /tmp/pb-plots`
 regenerates both current Pb figures from the checksum-bound retained data.
 The run identity, precision correction, and live-case extraction command are
 documented in `pb/README.md`.
 
-The superseded high-density image `png/fig02_2d_fractures.png` is retained as
-an archived asset. Its original renderer and evidence remain recorded in
+The superseded high-density image `png/fig02_2d_fractures.png` is archived in Git. Its original renderer and evidence remain recorded in
 `../reproducibility_manifest.json`; it is not a current manuscript figure.
 
 Paths containing `tutorials/...` are abbreviated only in this table. The exact

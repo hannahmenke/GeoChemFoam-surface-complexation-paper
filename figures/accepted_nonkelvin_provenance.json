@@ -1,14 +1,6 @@
 {
   "bindings": [
     {
-      "id": "data-2d-fracture-metadata",
-      "media_type": "text/plain",
-      "path": "images/raw/4StraightFractures.txt",
-      "role": "material_data",
-      "sha256": "30a2f9e6480f5e50cb5f8ece9e740b3ff61efb489e8bf01b725a66373ced9528",
-      "size_bytes": 72
-    },
-    {
       "id": "data-estaillades-metadata",
       "media_type": "text/plain",
       "path": "images/raw/Est_3phase500cubed4micron.txt",
@@ -33,14 +25,6 @@
       "size_bytes": 304
     },
     {
-      "id": "evidence-2d-validation",
-      "media_type": "application/json",
-      "path": "figures/png/fig02_item2_validation_metrics.json",
-      "role": "validation_evidence",
-      "sha256": "4bb785d0f89c251bbdac51e8f44966301f9b0630ebb3dbe75ceb28c2ceb618c8",
-      "size_bytes": 5940
-    },
-    {
       "id": "evidence-estaillades-bounds",
       "media_type": "application/json",
       "path": "figures/png/fig08_estaillades_concentration_bounds.json",
@@ -63,14 +47,6 @@
       "role": "figure",
       "sha256": "f90e91b3631c893b33483e9cb99d1c95c67aac26bee346cb7429033043922f12",
       "size_bytes": 172556
-    },
-    {
-      "id": "figure-02-png",
-      "media_type": "image/png",
-      "path": "figures/png/fig02_2d_fractures.png",
-      "role": "figure",
-      "sha256": "59710d26fefc3140fe5627e6378a3b9f71c05ecd8192c8886ad46f19ce67cd86",
-      "size_bytes": 159971
     },
     {
       "id": "figure-04-png",
@@ -105,30 +81,6 @@
       "size_bytes": 17626
     },
     {
-      "id": "provenance-2d-figure",
-      "media_type": "application/json",
-      "path": "figures/figure_provenance.json",
-      "role": "provenance_record",
-      "sha256": "43ac00ba7c5b93902e6f3dbcb20ff206c23db4d93cfd0aab702b15fc00225cb3",
-      "size_bytes": 38175
-    },
-    {
-      "id": "provenance-2d-launch",
-      "media_type": "application/json",
-      "path": "cases/2d_4StraightFractures/launch_provenance.json",
-      "role": "provenance_record",
-      "sha256": "9c537e971e26e0d1a1dd885da29646d38e6314963c0be32b48643be603f8c755",
-      "size_bytes": 12750
-    },
-    {
-      "id": "provenance-2d-run",
-      "media_type": "application/json",
-      "path": "cases/2d_4StraightFractures/run_provenance.json",
-      "role": "provenance_record",
-      "sha256": "acb4d02f06bfd07c42fe305a41acc8f6d82ce6434c31bbceabefddd697a3d8ff",
-      "size_bytes": 61843
-    },
-    {
       "id": "provenance-estaillades-run",
       "media_type": "application/json",
       "path": "cases/3d_estaillades/run_provenance.json",
@@ -159,38 +111,6 @@
       "role": "renderer_source",
       "sha256": "d83515d4e377c55b277e7af55c2e713b5ad0345cf4485036a5a03e84734c26fe",
       "size_bytes": 1687
-    },
-    {
-      "id": "renderer-2d-generator",
-      "media_type": "text/x-python",
-      "path": "figures/scripts/generate_2d_raw_geometry.py",
-      "role": "renderer_source",
-      "sha256": "92940bd9b10e32f3ceb03ef706b5a2db9b8bc57bf5d66dcc1ce05144b5cbcc79",
-      "size_bytes": 18298
-    },
-    {
-      "id": "renderer-2d-provenance",
-      "media_type": "text/x-python",
-      "path": "figures/scripts/figure2_provenance.py",
-      "role": "renderer_source",
-      "sha256": "6f1577140073105a7fefa1960c2b7217ff7a3b9d40b9502598043aca45c2ed43",
-      "size_bytes": 20180
-    },
-    {
-      "id": "renderer-2d-validator",
-      "media_type": "text/x-python",
-      "path": "cases/2d_4StraightFractures/validate_item2_outputs.py",
-      "role": "renderer_source",
-      "sha256": "85754589f4e398173664e09aa3435541e5db1c9cc17b8ea4f9ddf04bd23da718",
-      "size_bytes": 5837
-    },
-    {
-      "id": "renderer-2d-wrapper",
-      "media_type": "text/x-shellscript",
-      "path": "figures/scripts/render_2d_fractures_figure.sh",
-      "role": "renderer_source",
-      "sha256": "b9505926894702b42067dcae5d6fb5d674649a8eedbbf5aff2c969a9200ec310",
-      "size_bytes": 5395
     },
     {
       "id": "renderer-estaillades-3d-generator",
@@ -360,75 +280,6 @@
       }
     },
     {
-      "artifact_binding_id": "figure-02-png",
-      "case": {
-        "id": "2d-4straightfractures",
-        "label": "Two-dimensional four-fracture Pb transport case",
-        "provenance_semantics": "The accepted figure is governed by the bounded Figure 2 schema-version-3 record together with separate schema-version-1 launch and completed-run records."
-      },
-      "claim_role": "Shows Pb transport and strong-site HFO occupancy contrast between fractures and the microporous phase at the accepted output time.",
-      "comparison": {
-        "method_roles": [
-          {
-            "id": "dbs-reactive-transport",
-            "label": "DBS pore-micropore reactive transport",
-            "role": "numerical method"
-          },
-          {
-            "id": "dzombak-morel-two-site-hfo",
-            "label": "Dzombak-Morel strong-site and weak-site HFO surface complexation",
-            "role": "chemical surface model"
-          }
-        ],
-        "quantity_roles": [
-          "Fracture and microporous geometry",
-          "Normalized aqueous Pb2+ concentration",
-          "Strong-site Hfo_sOPb+ occupancy"
-        ],
-        "reference_basis": "All panels use the accepted higher-load case at t = 20000 s; the scientific comparison is spatial transport and sorption contrast, not a second numerical method."
-      },
-      "figure_id": "figure-02",
-      "manuscript_number": 10,
-      "material_binding_ids": [
-        "data-2d-fracture-metadata",
-        "data-external-raw-assets",
-        "evidence-2d-validation"
-      ],
-      "provenance": [
-        {
-          "binding_id": "provenance-2d-figure",
-          "record_kind": "bounded-figure-record",
-          "semantics": "The bounded Figure 2 record authenticates the accepted raster, renderer sources, archived run manifest, and retained run-output hashes using its own portable-root convention."
-        },
-        {
-          "binding_id": "provenance-2d-launch",
-          "record_kind": "launch-record",
-          "semantics": "The launch record preserves the preflight, source, runtime, and initial-state evidence present when the accepted run started."
-        },
-        {
-          "binding_id": "provenance-2d-run",
-          "record_kind": "completed-run-record",
-          "semantics": "The completed-run record preserves realized transport, runtime artifacts, surface construction, and recorded output hashes; the output files themselves are not tracked."
-        }
-      ],
-      "renderer": {
-        "command": "figures/scripts/render_2d_fractures_figure.sh",
-        "environment": {
-          "availability": "partially_recorded",
-          "description": "The bounded Figure 2 record identifies the renderer repository, base commit, curated dirty source state, and authoritative source hashes but does not claim a complete package lock.",
-          "reference_binding_ids": [
-            "provenance-2d-figure"
-          ]
-        },
-        "source_binding_ids": [
-          "renderer-2d-generator",
-          "renderer-2d-provenance",
-          "renderer-2d-validator",
-          "renderer-2d-wrapper"
-        ]
-      }
-    },
-    {
       "artifact_binding_id": "figure-04-png",
       "case": {
         "id": "3d-estaillades",
@@ -555,11 +406,10 @@
   "schema": "org.geochemfoam.paper.accepted-figure-provenance",
   "schema_version": 1,
   "scope": {
-    "description": "Accepted non-Kelvin manuscript artifacts only: Figures 2, 3, 10, 13, and 14 at reviewed paper commit cca2e5995a913bd5755ee111160867b0b8c970ac.",
+    "description": "Accepted non-Kelvin manuscript artifacts only: Figures 2, 3, 13, and 14 at reviewed paper commit cca2e5995a913bd5755ee111160867b0b8c970ac.",
     "expected_figure_ids": [
       "figure-01",
       "figure-06",
-      "figure-02",
       "figure-04",
       "figure-08"
     ],

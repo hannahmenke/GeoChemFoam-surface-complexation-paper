@@ -1,6 +1,6 @@
 # Figure Manifest
 
-Current Kelvin Figures 11 and 12 use `kelvin_6s.png` and `kelvin_series.png`. Supplementary Figures 2 and 3 use `kelvin_profiles.png` and `estaillades_profiles.png`. Run `figures/exchange/render.sh /tmp/exchange-plots` from the paper root. The previous Kelvin records below describe the archived case.
+Current Kelvin Figures 11 and 12 use `kelvin_6s.png` and `kelvin_series.png`. Supplementary Figures 2 and 3 use `kelvin_profiles.png` and `estaillades_profiles.png`. Run `figures/exchange/render.sh /tmp/exchange-plots` from the paper root. The previous Kelvin records below describe the archived case. The three archived PNGs are available through Git history as documented in `../README.md`.
 
 ## Figure 2
 

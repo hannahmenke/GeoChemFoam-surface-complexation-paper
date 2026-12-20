@@ -1,6 +1,6 @@
 # Manuscript PNG Figures
 
-Current Kelvin Figures 11 and 12 use `kelvin_6s.png` and `kelvin_series.png`. Supplementary Figures 2 and 3 use `kelvin_profiles.png` and `estaillades_profiles.png`. Run `figures/exchange/render.sh /tmp/exchange-plots` from the paper root. The previous Kelvin records below describe the archived case.
+Current Kelvin Figures 11 and 12 use `kelvin_6s.png` and `kelvin_series.png`. Supplementary Figures 2 and 3 use `kelvin_profiles.png` and `estaillades_profiles.png`. Run `figures/exchange/render.sh /tmp/exchange-plots` from the paper root. Superseded images are stored in Git history only. See ../README.md for retrieval instructions.
 
 This directory is the staging location for manuscript PNG outputs.
 
@@ -15,11 +15,13 @@ Figure targets:
 - `fig01_1d_retardation.png`
 - `pb_fractures_400s.png` (manuscript Figure 10)
 - `pb_breakthrough.png` (Supplementary Figure 1)
-- `fig03_3d_kelvin.png` (archived high-density map)
+- `kelvin_6s.png`
 - `fig04_3d_estaillades.png`
 - `fig05_solver_workflow.png`
 - `fig06_1d_breakthrough.png`
-- `fig07_kelvin_temporal.png` (archived high-density series)
+- `kelvin_series.png`
+- `kelvin_profiles.png`
+- `estaillades_profiles.png`
 - `fig08_estaillades_temporal.png`
 - `fig09_sphere_surface_area_validation.png`
 - `fig10_hm12_surface_area_validation.png`
@@ -42,18 +44,14 @@ Current staged figures:
   - standard HFO site densities, Pb inlet `10^-3 mol L^-1`, and kinematic pressure drop `2.5e-4 m²/s²`
 - `pb_breakthrough.png`
   - outlet free-Pb breakthrough and integrated uptake on both HFO site types through `t = 1000 s`
-- `fig03_3d_kelvin.png` (archived high-density map)
-  - five-panel Kelvin competition figure, t = 120 s
-  - top: segmented geometry
-  - lower 2x2: dissolved Mn²⁺, dissolved Mg²⁺, ΔHFO-Mn, and displaced HFO-Mg
+- `kelvin_6s.png` (Figure 11)
+- `kelvin_profiles.png` (Supplementary Figure 2)
+- `estaillades_profiles.png` (Supplementary Figure 3)
 - `fig04_3d_estaillades.png`
   - native-500³, 64-rank 3D volume renders at t = 40 s
   - grayscale segmented exterior, dissolved Sr²⁺ and Ca²⁺ over pore and micropore water,
     and max-normalised incremental adsorbed Sr (Surf_aSr⁺) in the reactive phase
-- `fig07_kelvin_temporal.png` (archived high-density series)
-  - two-panel temporal evolution for Kelvin Mn²⁺/Mg²⁺ competitive sorption
-  - left: domain-mean Mg²⁺ excess above background and Mn²⁺/C_in vs time
-  - right: normalised incremental HFO-Mn and displaced HFO-Mg domain-mean vs time
+- `kelvin_series.png` (Figure 12)
 - `fig08_estaillades_temporal.png`
   - two-panel temporal evolution for Estaillades Sr²⁺/Ca²⁺ chromatographic exchange
   - left: pore-volume-weighted Ca²⁺ / C_init and Sr²⁺ / C_in vs time (7 time points, t = 0--120 s)
@@ -71,7 +69,7 @@ Current staged figures:
   - native 5 µm Pe = 1 aqueous and sorbed Li fields at `x/L = 0.625`
   - resolved grains are masked and no display averaging is applied
 
-All 14 main figures and Supplementary Figure 1 use tracked PNGs. Figure 9 uses
+All 14 main figures and three supplementary figures use tracked PNGs. Figure 9 uses
 the verified Pe-sweep comparison. The superseded high-density
 `fig02_2d_fractures.png` remains archived with its historical provenance.
 
@@ -83,7 +81,7 @@ Repeatable figure commands:
   - `python figures/pb/render.py /tmp/pb-plots`
 - Archived high-density 2D fracture figure only:
   - `../scripts/render_2d_fractures_figure.sh`, using the historical case at commit `1b09d1c`
-- Kelvin Mn/Mg figures:
+- Archived Kelvin Mn/Mg figures:
   - `../scripts/render_kelvin_mnmg_figures.sh`
 - Estaillades figures:
   - `../scripts/render_estaillades_figures.sh`
@@ -102,10 +100,9 @@ The compact human-readable table is `../README.md`.
 
 ## Accepted non-Kelvin provenance check
 
-The historical machine-readable manifest for accepted Figures 2, 3, 13, 14,
-and the archived high-density Pb image is `../accepted_nonkelvin_provenance.json`. It binds each retained PNG to
+The historical machine-readable manifest for accepted Figures 2, 3, 13 and 14 is `../accepted_nonkelvin_provenance.json`. It binds each retained PNG to
 its material data, renderer sources, and case-specific evidence without
-rewriting the historical provenance schemas. From the repository root, run:
+rewriting the historical provenance schemas. The historical Pb evidence is checked against `../pb/legacy.sha256`. From the repository root, run:
 
 ```sh
 validate_accepted_nonkelvin_artifacts.sh
